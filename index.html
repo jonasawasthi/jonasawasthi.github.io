@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+
+  <title>Jonas Awasthi — Founder & CEO of Chiyali</title>
+
+  <meta name="description" content="Jonas Awasthi is a Nepal-based technology founder, software builder, and digital content creator. Founder & CEO of Chiyali.">
+
+  <meta property="og:title" content="Jonas Awasthi">
+  <meta property="og:description" content="Building products, exploring technology, and documenting how the world works.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jonas.com.np">
+
+  <link rel="canonical" href="https://jonas.com.np">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #101014;
+      --surface: #18181f;
+      --surface-hover: #202029;
+      --text: #f3f2f5;
+      --muted: #9998a5;
+      --accent: #a78bfa;
+      --border: rgba(255,255,255,.09);
+      --mono: "Space Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 88%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      right: -150px;
+      top: -100px;
+      background: radial-gradient(
+        circle,
+        rgba(124, 92, 220, .20),
+        transparent 70%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 760px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: 1.04;
+      letter-spacing: -5px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .role {
+      font-size: clamp(18px, 3vw, 25px);
+      color: #c3c0ce;
+      margin-bottom: 25px;
+    }
+
+    .intro {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 570px;
+      margin-bottom: 35px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      color: #c9c6d2;
+      background: rgba(255,255,255,.025);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      background: var(--accent);
+      color: #171020;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 6px;
+      transition: .2s ease;
+    }
+
+    .button:hover {
+      background: #c4b5fd;
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 43px);
+      letter-spacing: -2px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 30px;
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: .25s ease;
+    }
+
+    .project:hover {
+      background: var(--surface-hover);
+      border-color: rgba(167,139,250,.4);
+      transform: translateY(-4px);
+    }
+
+    .project-number {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .project h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+      letter-spacing: -.5px;
+    }
+
+    .project p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    .project-link {
+      color: var(--accent);
+      font-size: 13px;
+      margin-top: auto;
+    }
+
+    /* CONTENT */
+
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .content-visual {
+      min-height: 310px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse at 70% 20%, #514079 0%, transparent 45%),
+        radial-gradient(ellipse at 20% 90%, #252d49 0%, transparent 50%),
+        linear-gradient(135deg, #171721, #24202e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .content-visual span {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: #d0c5fa;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .social-links a {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .social-links a:hover {
+      color: white;
+    }
+
+    /* ABOUT */
+
+    .about-text {
+      max-width: 720px;
+      font-size: 17px;
+      color: #b5b3bf;
+    }
+
+    .about-text p + p {
+      margin-top: 18px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 35px 0;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      margin-top: 25px;
+      padding-top: 20px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 700px) {
+      .nav-links {
+        gap: 15px;
+        font-size: 11px;
+      }
+
+      .nav-links a:nth-child(2),
+      .nav-links a:nth-child(3) {
+        display: none;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .project-grid,
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .content-layout {
+        gap: 35px;
+      }
+
+      .project {
+        min-height: 210px;
+      }
+
+      .footer-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #171020;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- NAVIGATION -->
+    <nav>
+      <a href="#" class="logo">JONAS<span>.</span></a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#content">Content</a>
+        <a href="mailto:hello@jonas.com.np">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          Based in Nepal · Building for the world
+        </div>
+
+        <h1>Jonas<br>Awasthi.</h1>
+
+        <div class="role">
+          Founder & CEO of Chiyali
+        </div>
+
+        <p class="intro">
+          Building products, exploring technology,
+          and documenting how the world works.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Entrepreneurship</span>
+          <span class="tag">Software Engineering</span>
+          <span class="tag">Artificial Intelligence</span>
+          <span class="tag">Science</span>
+          <span class="tag">Storytelling</span>
+        </div>
+
+        <a href="#projects" class="button">
+          Explore my work <span>↗</span>
+        </a>
+
+      </div>
+    </header>
+
+    <!-- VENTURES -->
+    <section id="ventures">
+
+      <div class="section-label">01 / Ventures</div>
+
+      <h2>Building useful things.</h2>
+
+      <p class="section-description">
+        Turning ideas into products, solving problems
+        through technology, and building for the long term.
+      </p>
+
+      <div class="project-grid">
+
+        <a href="https://chiyali.com" class="project">
+          <div class="project-number">01 — PRIMARY VENTURE</div>
+          <h3>Chiyali</h3>
+          <p>
+            An all-in-one creator platform helping people
+            publish content, run courses, build communities,
+            and monetize their knowledge.
+          </p>
+          <div class="project-link">Explore Chiyali ↗</div>
+        </a>
+
+        <a href="https://github.com/jonasawasthi" class="project">
+          <div class="project-number">02 — OPEN SOURCE</div>
+          <h3>Open Source & Engineering</h3>
+          <p>
+            Exploring software engineering, AI workflows,
+            developer tools, and building things in public.
+          </p>
+          <div class="project-link">Explore GitHub ↗</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+
+      <div class="section-label">02 / Projects</div>
+
+      <h2>Ideas into reality.</h2>
+
+      <p class="section-description">
+        Some things I build, experiment with, and share
+        with the developer community.
+      </p>
+
+      <div class="project-grid">
+
+        <a href="https://github.com/jonasawasthi/startup-skills"
+           class="project">
+          <div class="project-number">OPEN SOURCE / AI</div>
+          <h3>Startup Skills</h3>
+          <p>
+            Open-source AI workflows for startup research,
+            validation, pitch decks, and fundraising.
+          </p>
+          <div class="project-link">View repository ↗</div>
+        </a>
+
+        <a href="https://github.com/jonasawasthi"
+           class="project">
+          <div class="project-number">ENGINEERING</div>
+          <h3>More experiments</h3>
+          <p>
+            Software projects, experiments, and ideas
+            that I'm exploring along the way.
+          </p>
+          <div class="project-link">View GitHub ↗</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section id="content">
+
+      <div class="content-layout">
+
+        <div>
+          <div class="section-label">03 / Curiosity</div>
+
+          <h2>Understanding the world.</h2>
+
+          <p class="section-description">
+            Outside of building software, I create
+            documentary-style content exploring science,
+            business, technology, environment, and history.
+
+            I'm fascinated by how things work and the stories
+            behind the world we live in.
+          </p>
+
+          <div class="social-links">
+            <a href="https://www.youtube.com/channel/UCphHlsTAZUPWDCKpMtc3Kng">
+              YouTube ↗
+            </a>
+
+            <a href="https://instagram.com/jonasawasthi">
+              Instagram ↗
+            </a>
+
+            <a href="https://x.com/jonasawasthi">
+              X ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="content-visual">
+          <span>ALWAYS CURIOUS.<br>ALWAYS EXPLORING.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+
+      <div class="section-label">04 / About</div>
+
+      <h2>A builder, a learner, a storyteller.</h2>
+
+      <div class="about-text">
+        <p>
+          I'm Jonas Awasthi, a Nepal-based software builder,
+          product founder, and digital content creator.
+        </p>
+
+        <p>
+          I spend my time building Chiyali, exploring software
+          engineering and artificial intelligence, experimenting
+          with new ideas, and learning how the world works.
+        </p>
+
+        <p>
+          I believe in building useful things, staying curious,
+          and documenting the journey along the way.
+        </p>
+      </div>
+
+      <div class="social-links">
+        <a href="https://np.linkedin.com/in/jonasawasthi">
+          LinkedIn ↗
+        </a>
+
+        <a href="https://github.com/jonasawasthi">
+          GitHub ↗
+        </a>
+
+        <a href="https://x.com/jonasawasthi">
+          X ↗
+        </a>
+
+        <a href="mailto:hello@jonas.com.np">
+          Email ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+      <div class="footer-top">
+        <a href="#" class="logo">JONAS<span>.</span></a>
+
+        <div class="footer-note">
+          BUILD. LEARN. SHARE.
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Jonas Awasthi. All rights reserved.</span>
+        <span>Made with curiosity in Nepal.</span>
+      </div>
+
+    </footer>
+
+  </div>
+
+</body>
+</html>
