@@ -1,651 +1,313 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101014">
-
-  <title>Jonas Awasthi — Founder & CEO of Chiyali</title>
-
-  <meta name="description" content="Jonas Awasthi is a Nepal-based technology founder, software builder, and digital content creator. Founder & CEO of Chiyali.">
-
-  <meta property="og:title" content="Jonas Awasthi">
-  <meta property="og:description" content="Building products, exploring technology, and documenting how the world works.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1713">
+  <meta name="description" content="Jonas Awasthi — Nepal-based technology founder, software builder, and digital creator. Building products, exploring technology, and documenting how the world works.">
+  <meta property="og:title" content="Jonas Awasthi — Personal Website">
+  <meta property="og:description" content="Building useful things. Staying curious. Sharing the journey.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jonas.com.np">
-
   <link rel="canonical" href="https://jonas.com.np">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <title>Jonas Awasthi — A little corner of the internet</title>
   <style>
     :root {
-      --bg: #101014;
-      --surface: #18181f;
-      --surface-hover: #202029;
-      --text: #f3f2f5;
-      --muted: #9998a5;
-      --accent: #a78bfa;
-      --border: rgba(255,255,255,.09);
-      --mono: "Space Mono", monospace;
+      --night: #09140f;
+      --night-2: #0e1d16;
+      --pine: #153b2b;
+      --pine-light: #1d5139;
+      --cream: #f4efe2;
+      --paper: #e9e1cf;
+      --muted: #b7c2b8;
+      --gold: #d8b875;
+      --red: #b94b4b;
+      --line: rgba(244,239,226,.14);
+      --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", sans-serif;
+      --mono: "Space Mono", monospace;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      background: var(--bg);
-      color: var(--text);
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(44,103,69,.34), transparent 48%),
+        linear-gradient(180deg, var(--night), #0b1913 55%, #09140f);
       font-family: var(--sans);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      opacity: .15;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
     }
-
-    .container {
-      width: min(1100px, 88%);
-      margin: auto;
-    }
-
-    /* NAVIGATION */
-
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; border-radius: 4px; }
+    .wrap { width: min(1160px, 88%); margin: 0 auto; position: relative; z-index: 1; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--red), var(--gold), #4c9a6a, var(--gold), var(--red)); }
     nav {
-      height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      height: 84px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
-
-    .logo {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -1px;
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.8px; font-size: 18px; }
+    .brand-mark {
+      width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(216,184,117,.65);
+      border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 17px;
     }
-
-    .logo span {
-      color: var(--accent);
+    .navlinks { display: flex; align-items: center; gap: 28px; color: #c0c9c0; font-size: 12px; }
+    .navlinks a { transition: color .2s; }
+    .navlinks a:hover { color: var(--gold); }
+    .nav-contact { border: 1px solid rgba(216,184,117,.55); padding: 9px 15px; border-radius: 3px; color: var(--gold); }
+    .holiday-strip {
+      display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 12px;
+      color: #e5d4ad; font-family: var(--mono); font-size: 10px; letter-spacing: 1.2px;
+      text-transform: uppercase; border-bottom: 1px solid rgba(216,184,117,.15);
     }
-
-    .nav-links {
-      display: flex;
-      gap: 30px;
-      font-size: 13px;
-      color: var(--muted);
+    .spark { color: var(--gold); }
+    .hero { min-height: 660px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 45px; padding: 76px 0 90px; position: relative; }
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow, .section-kicker { color: var(--gold); font: 10px var(--mono); letter-spacing: 2px; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+    h1 { font: 600 clamp(54px, 7.7vw, 100px)/.98 var(--serif); letter-spacing: -3.5px; margin-bottom: 25px; }
+    h1 em { color: var(--gold); font-style: normal; }
+    .role { font-size: 18px; color: #d8dfd6; margin-bottom: 16px; }
+    .intro { max-width: 540px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 32px; }
+    .tag { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: #c7d0c7; padding: 6px 12px; border-radius: 2px; font-size: 10px; letter-spacing: .2px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    .button { display: inline-flex; align-items: center; gap: 13px; padding: 13px 19px; background: var(--gold); color: #142016; font-size: 12px; font-weight: 800; border-radius: 2px; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-3px); background: #ead29a; }
+    .quiet-link { color: #d8dfd6; font-size: 12px; border-bottom: 1px solid rgba(216,223,214,.35); padding-bottom: 3px; }
+    .hero-art { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .halo { position: absolute; width: min(410px, 100%); aspect-ratio: 1; border: 1px solid rgba(216,184,117,.2); border-radius: 50%; box-shadow: 0 0 90px rgba(35,105,66,.17), inset 0 0 70px rgba(35,105,66,.1); }
+    .halo::before, .halo::after { content: ""; position: absolute; border: 1px solid rgba(216,184,117,.13); border-radius: 50%; inset: 25px; }
+    .halo::after { inset: 55px; border-color: rgba(216,184,117,.09); }
+    .tree { position: relative; width: 260px; height: 330px; filter: drop-shadow(0 22px 30px rgba(0,0,0,.35)); }
+    .tree-top { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 36px; text-shadow: 0 0 25px rgba(216,184,117,.65); z-index: 3; }
+    .tier { position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: solid transparent; border-right: solid transparent; border-bottom: solid #1d5539; filter: drop-shadow(0 8px 5px rgba(0,0,0,.2)); }
+    .tier.one { top: 43px; border-left-width: 66px; border-right-width: 66px; border-bottom-width: 100px; }
+    .tier.two { top: 92px; border-left-width: 94px; border-right-width: 94px; border-bottom-width: 125px; border-bottom-color: #17482f; }
+    .tier.three { top: 151px; border-left-width: 124px; border-right-width: 124px; border-bottom-width: 143px; border-bottom-color: #123c29; }
+    .trunk { position: absolute; width: 35px; height: 43px; background: #805a39; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+    .ornament { position: absolute; z-index: 2; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px currentColor; }
+    .o1 { top: 105px; left: 125px; color: #d36a58; } .o2 { top: 165px; left: 78px; background: var(--gold); color: var(--gold); }
+    .o3 { top: 190px; right: 75px; color: #d36a58; } .o4 { top: 245px; left: 112px; background: #e6d6ad; color: #e6d6ad; }
+    .o5 { top: 270px; right: 104px; background: var(--gold); color: var(--gold); }
+    .garland { position: absolute; z-index: 2; width: 175px; height: 82px; left: 50%; transform: translateX(-50%) rotate(7deg); top: 120px; border-bottom: 2px dotted rgba(216,184,117,.85); border-radius: 0 0 50% 50%; }
+    .garland.g2 { width: 225px; top: 207px; transform: translateX(-50%) rotate(-5deg); }
+    .art-note { position: absolute; bottom: 2px; right: 0; color: rgba(244,239,226,.48); font: 9px var(--mono); letter-spacing: 1.4px; text-transform: uppercase; }
+    .snow { position: absolute; color: rgba(244,239,226,.65); font-size: 13px; animation: drift 8s ease-in-out infinite; }
+    .s1 { top: 12%; left: 13%; } .s2 { top: 25%; right: 10%; animation-delay: -2s; font-size: 9px; } .s3 { bottom: 16%; left: 5%; animation-delay: -4s; } .s4 { top: 7%; right: 30%; animation-delay: -1s; }
+    @keyframes drift { 0%,100% { transform: translateY(0) rotate(0); opacity: .45; } 50% { transform: translateY(18px) rotate(35deg); opacity: 1; } }
+    .divider-ornament { display: flex; align-items: center; gap: 15px; color: var(--gold); opacity: .8; font-size: 13px; }
+    .divider-ornament::before, .divider-ornament::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    section { padding: 92px 0; border-bottom: 1px solid var(--line); }
+    .section-head { margin-bottom: 38px; }
+    .section-kicker { margin-bottom: 13px; }
+    h2 { font: 600 clamp(32px, 4.4vw, 51px)/1.12 var(--serif); letter-spacing: -1.2px; margin-bottom: 14px; }
+    .section-desc { max-width: 620px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; min-height: 245px; padding: 27px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); position: relative; overflow: hidden; transition: transform .25s, border-color .25s, background .25s; }
+    .card::after { content: "✳"; position: absolute; right: 20px; top: 16px; color: rgba(216,184,117,.13); font-size: 55px; transition: transform .35s; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(216,184,117,.55); background: linear-gradient(145deg, rgba(29,81,57,.32), rgba(255,255,255,.02)); }
+    .card:hover::after { transform: rotate(35deg); }
+    .card-no { color: var(--gold); font: 10px var(--mono); letter-spacing: 1.3px; margin-bottom: 23px; text-transform: uppercase; }
+    h3 { font: 600 25px var(--serif); margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.85; max-width: 440px; margin-bottom: 22px; }
+    .card-link { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .4px; margin-top: auto; }
+    .content-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 65px; align-items: center; }
+    .quote-art { min-height: 300px; border: 1px solid rgba(216,184,117,.22); background: radial-gradient(ellipse at 50% 40%, rgba(35,105,66,.38), transparent 65%), linear-gradient(145deg, #10251a, #0b1712); display: grid; place-items: center; text-align: center; padding: 35px; position: relative; }
+    .quote-art::before { content: "❧"; color: var(--gold); font: 45px var(--serif); opacity: .8; position: absolute; top: 18px; left: 25px; }
+    .quote-art blockquote { max-width: 300px; font: 600 clamp(25px, 3vw, 36px)/1.3 var(--serif); color: #e9e1cf; }
+    .quote-art span { display: block; color: var(--gold); font: 9px var(--mono); letter-spacing: 2px; margin-top: 22px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 24px; }
+    .socials a { color: var(--gold); font-size: 12px; border-bottom: 1px solid rgba(216,184,117,.25); padding-bottom: 3px; }
+    .about-copy { max-width: 760px; color: #c4cec4; font-size: 15px; line-height: 2; }
+    .about-copy p + p { margin-top: 15px; }
+    .about-bottom { margin-top: 26px; }
+    .closing { margin: 75px 0 15px; padding: 35px 20px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .closing .wish { font: 600 clamp(28px, 4vw, 43px) var(--serif); color: var(--cream); }
+    .closing p { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    footer { padding: 30px 0 36px; }
+    .footer-top, .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-note { color: var(--gold); font: 9px var(--mono); letter-spacing: 1.5px; }
+    .footer-bottom { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; color: #87958a; font-size: 10px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 38px, 560px); }
+      nav { height: 72px; }
+      .navlinks { gap: 14px; font-size: 10px; }
+      .navlinks a:nth-child(2), .navlinks a:nth-child(3) { display: none; }
+      .nav-contact { padding: 7px 10px; }
+      .holiday-strip { font-size: 8px; letter-spacing: .7px; }
+      .hero { grid-template-columns: 1fr; gap: 10px; padding: 72px 0 55px; }
+      h1 { font-size: clamp(58px, 15vw, 86px); }
+      .hero-art { min-height: 350px; }
+      .tree { transform: scale(.88); }
+      .art-note { right: 10px; bottom: 0; }
+      section { padding: 70px 0; }
+      .cards, .content-grid { grid-template-columns: 1fr; }
+      .content-grid { gap: 32px; }
+      .card { min-height: 220px; }
+      .quote-art { min-height: 260px; }
     }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 650px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 650px;
-      height: 650px;
-      right: -150px;
-      top: -100px;
-      background: radial-gradient(
-        circle,
-        rgba(124, 92, 220, .20),
-        transparent 70%
-      );
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      max-width: 760px;
-      padding: 100px 0;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(48px, 8vw, 88px);
-      line-height: 1.04;
-      letter-spacing: -5px;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .role {
-      font-size: clamp(18px, 3vw, 25px);
-      color: #c3c0ce;
-      margin-bottom: 25px;
-    }
-
-    .intro {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 570px;
-      margin-bottom: 35px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 38px;
-    }
-
-    .tag {
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 50px;
-      font-size: 12px;
-      color: #c9c6d2;
-      background: rgba(255,255,255,.025);
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 22px;
-      background: var(--accent);
-      color: #171020;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 6px;
-      transition: .2s ease;
-    }
-
-    .button:hover {
-      background: #c4b5fd;
-      transform: translateY(-2px);
-    }
-
-    /* SECTIONS */
-
-    section {
-      padding: 100px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      font-size: clamp(30px, 5vw, 43px);
-      letter-spacing: -2px;
-      line-height: 1.2;
-      margin-bottom: 16px;
-    }
-
-    .section-description {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 15px;
-      margin-bottom: 40px;
-    }
-
-    /* PROJECTS */
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .project {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 30px;
-      min-height: 235px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      transition: .25s ease;
-    }
-
-    .project:hover {
-      background: var(--surface-hover);
-      border-color: rgba(167,139,250,.4);
-      transform: translateY(-4px);
-    }
-
-    .project-number {
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: 12px;
-      margin-bottom: 25px;
-    }
-
-    .project h3 {
-      font-size: 23px;
-      margin-bottom: 10px;
-      letter-spacing: -.5px;
-    }
-
-    .project p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .project-link {
-      color: var(--accent);
-      font-size: 13px;
-      margin-top: auto;
-    }
-
-    /* CONTENT */
-
-    .content-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .content-visual {
-      min-height: 310px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse at 70% 20%, #514079 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 90%, #252d49 0%, transparent 50%),
-        linear-gradient(135deg, #171721, #24202e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 30px;
-    }
-
-    .content-visual span {
-      font-family: var(--mono);
-      font-size: 13px;
-      letter-spacing: 3px;
-      color: #d0c5fa;
-    }
-
-    .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      margin-top: 25px;
-    }
-
-    .social-links a {
-      color: var(--accent);
-      font-size: 13px;
-    }
-
-    .social-links a:hover {
-      color: white;
-    }
-
-    /* ABOUT */
-
-    .about-text {
-      max-width: 720px;
-      font-size: 17px;
-      color: #b5b3bf;
-    }
-
-    .about-text p + p {
-      margin-top: 18px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 35px 0;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-note {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .footer-bottom {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      border-top: 1px solid var(--border);
-      margin-top: 25px;
-      padding-top: 20px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width: 700px) {
-      .nav-links {
-        gap: 15px;
-        font-size: 11px;
-      }
-
-      .nav-links a:nth-child(2),
-      .nav-links a:nth-child(3) {
-        display: none;
-      }
-
-      .hero {
-        min-height: 570px;
-      }
-
-      h1 {
-        letter-spacing: -3px;
-      }
-
-      section {
-        padding: 75px 0;
-      }
-
-      .project-grid,
-      .content-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .content-layout {
-        gap: 35px;
-      }
-
-      .project {
-        min-height: 210px;
-      }
-
-      .footer-top {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: #171020;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body>
-
-  <div class="container">
-
-    <!-- NAVIGATION -->
-    <nav>
-      <a href="#" class="logo">JONAS<span>.</span></a>
-
-      <div class="nav-links">
+  <div class="topline"></div>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a href="#" class="brand"><span class="brand-mark">J</span> JONAS AWASTHI</a>
+      <div class="navlinks">
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
         <a href="#ventures">Ventures</a>
-        <a href="#content">Content</a>
-        <a href="mailto:hello@jonas.com.np">Contact</a>
+        <a href="#projects">Projects</a>
+        <a href="#content">Curiosity</a>
+        <a class="nav-contact" href="mailto:hello@jonas.com.np">Say hello ↗</a>
       </div>
     </nav>
 
-    <!-- HERO -->
+    <div class="holiday-strip"><span class="spark">✦</span> A little festive spirit from Nepal <span class="spark">✦</span> December 2026</div>
+
     <header class="hero">
-      <div class="hero-content">
-
-        <div class="eyebrow">
-          Based in Nepal · Building for the world
-        </div>
-
-        <h1>Jonas<br>Awasthi.</h1>
-
-        <div class="role">
-          Founder & CEO of Chiyali
-        </div>
-
-        <p class="intro">
-          Building products, exploring technology,
-          and documenting how the world works.
-        </p>
-
+      <span class="snow s1">✳</span><span class="snow s2">✧</span><span class="snow s3">❄</span><span class="snow s4">✳</span>
+      <div class="hero-copy">
+        <div class="eyebrow">Based in Nepal · Building for the world</div>
+        <h1>Jonas<br><em>Awasthi.</em></h1>
+        <div class="role">Founder &amp; CEO of Chiyali</div>
+        <p class="intro">Building products, exploring technology, and documenting how the world works. This is my little corner of the internet — a place for the things I make, the ideas I chase, and the things I discover along the way.</p>
         <div class="tags">
-          <span class="tag">Entrepreneurship</span>
-          <span class="tag">Software Engineering</span>
-          <span class="tag">Artificial Intelligence</span>
-          <span class="tag">Science</span>
-          <span class="tag">Storytelling</span>
+          <span class="tag">Entrepreneurship</span><span class="tag">Software Engineering</span>
+          <span class="tag">Artificial Intelligence</span><span class="tag">Science</span><span class="tag">Storytelling</span>
         </div>
-
-        <a href="#projects" class="button">
-          Explore my work <span>↗</span>
-        </a>
-
+        <div class="actions">
+          <a class="button" href="#ventures">Explore my work <span>↗</span></a>
+          <a class="quiet-link" href="#about">A little about me ↓</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative Christmas tree illustration">
+        <div class="halo"></div>
+        <div class="tree">
+          <div class="tree-top">✦</div>
+          <div class="tier one"></div><div class="tier two"></div><div class="tier three"></div>
+          <div class="garland"></div><div class="garland g2"></div>
+          <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i>
+          <div class="trunk"></div>
+        </div>
+        <div class="art-note">Keep making. Keep wondering.</div>
       </div>
     </header>
 
-    <!-- VENTURES -->
+    <div class="divider-ornament" aria-hidden="true">✦</div>
+
     <section id="ventures">
-
-      <div class="section-label">01 / Ventures</div>
-
-      <h2>Building useful things.</h2>
-
-      <p class="section-description">
-        Turning ideas into products, solving problems
-        through technology, and building for the long term.
-      </p>
-
-      <div class="project-grid">
-
-        <a href="https://chiyali.com" class="project">
-          <div class="project-number">01 — PRIMARY VENTURE</div>
+      <div class="section-head">
+        <div class="section-kicker">01 / Ventures</div>
+        <h2>Building useful things.</h2>
+        <p class="section-desc">Turning ideas into products, solving problems through technology, and building for the long term.</p>
+      </div>
+      <div class="cards">
+        <a href="https://chiyali.com" class="card">
+          <div class="card-no">01 — Primary venture</div>
           <h3>Chiyali</h3>
-          <p>
-            An all-in-one creator platform helping people
-            publish content, run courses, build communities,
-            and monetize their knowledge.
-          </p>
-          <div class="project-link">Explore Chiyali ↗</div>
+          <p>An all-in-one creator platform helping people publish content, run courses, build communities, and monetize their knowledge.</p>
+          <div class="card-link">Explore Chiyali ↗</div>
         </a>
-
-        <a href="https://github.com/jonasawasthi" class="project">
-          <div class="project-number">02 — OPEN SOURCE</div>
-          <h3>Open Source & Engineering</h3>
-          <p>
-            Exploring software engineering, AI workflows,
-            developer tools, and building things in public.
-          </p>
-          <div class="project-link">Explore GitHub ↗</div>
+        <a href="https://github.com/jonasawasthi" class="card">
+          <div class="card-no">02 — Open source</div>
+          <h3>Open Source &amp; Engineering</h3>
+          <p>Exploring software engineering, AI workflows, developer tools, and building things in public.</p>
+          <div class="card-link">Explore GitHub ↗</div>
         </a>
-
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section id="projects">
-
-      <div class="section-label">02 / Projects</div>
-
-      <h2>Ideas into reality.</h2>
-
-      <p class="section-description">
-        Some things I build, experiment with, and share
-        with the developer community.
-      </p>
-
-      <div class="project-grid">
-
-        <a href="https://github.com/jonasawasthi/startup-skills"
-           class="project">
-          <div class="project-number">OPEN SOURCE / AI</div>
+      <div class="section-head">
+        <div class="section-kicker">02 / Projects</div>
+        <h2>Ideas into reality.</h2>
+        <p class="section-desc">Some things I build, experiment with, and share with the developer community.</p>
+      </div>
+      <div class="cards">
+        <a href="https://github.com/jonasawasthi/startup-skills" class="card">
+          <div class="card-no">Open source / AI</div>
           <h3>Startup Skills</h3>
-          <p>
-            Open-source AI workflows for startup research,
-            validation, pitch decks, and fundraising.
-          </p>
-          <div class="project-link">View repository ↗</div>
+          <p>Open-source AI workflows for startup research, validation, pitch decks, and fundraising.</p>
+          <div class="card-link">View repository ↗</div>
         </a>
-
-        <a href="https://github.com/jonasawasthi"
-           class="project">
-          <div class="project-number">ENGINEERING</div>
+        <a href="https://github.com/jonasawasthi" class="card">
+          <div class="card-no">Engineering</div>
           <h3>More experiments</h3>
-          <p>
-            Software projects, experiments, and ideas
-            that I'm exploring along the way.
-          </p>
-          <div class="project-link">View GitHub ↗</div>
+          <p>Software projects, experiments, and ideas that I'm exploring along the way.</p>
+          <div class="card-link">View GitHub ↗</div>
         </a>
-
       </div>
     </section>
 
-    <!-- CONTENT -->
     <section id="content">
-
-      <div class="content-layout">
-
+      <div class="content-grid">
         <div>
-          <div class="section-label">03 / Curiosity</div>
-
+          <div class="section-kicker">03 / Curiosity</div>
           <h2>Understanding the world.</h2>
-
-          <p class="section-description">
-            Outside of building software, I create
-            documentary-style content exploring science,
-            business, technology, environment, and history.
-
-            I'm fascinated by how things work and the stories
-            behind the world we live in.
-          </p>
-
-          <div class="social-links">
-            <a href="https://www.youtube.com/channel/UCphHlsTAZUPWDCKpMtc3Kng">
-              YouTube ↗
-            </a>
-
-            <a href="https://instagram.com/jonasawasthi">
-              Instagram ↗
-            </a>
-
-            <a href="https://x.com/jonasawasthi">
-              X ↗
-            </a>
+          <p class="section-desc">Outside of building software, I create documentary-style content exploring science, business, technology, environment, and history. I'm fascinated by how things work and the stories behind the world we live in.</p>
+          <div class="socials">
+            <a href="https://www.youtube.com/channel/UCphHlsTAZUPWDCKpMtc3Kng">YouTube ↗</a>
+            <a href="https://instagram.com/jonasawasthi">Instagram ↗</a>
+            <a href="https://x.com/jonasawasthi">X ↗</a>
           </div>
         </div>
-
-        <div class="content-visual">
-          <span>ALWAYS CURIOUS.<br>ALWAYS EXPLORING.</span>
+        <div class="quote-art">
+          <div>
+            <blockquote>“Always curious.<br>Always exploring.”</blockquote>
+            <span>THE JOURNEY CONTINUES</span>
+          </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section id="about">
-
-      <div class="section-label">04 / About</div>
-
-      <h2>A builder, a learner, a storyteller.</h2>
-
-      <div class="about-text">
-        <p>
-          I'm Jonas Awasthi, a Nepal-based software builder,
-          product founder, and digital content creator.
-        </p>
-
-        <p>
-          I spend my time building Chiyali, exploring software
-          engineering and artificial intelligence, experimenting
-          with new ideas, and learning how the world works.
-        </p>
-
-        <p>
-          I believe in building useful things, staying curious,
-          and documenting the journey along the way.
-        </p>
+      <div class="section-head">
+        <div class="section-kicker">04 / About</div>
+        <h2>A builder, a learner, a storyteller.</h2>
       </div>
-
-      <div class="social-links">
-        <a href="https://np.linkedin.com/in/jonasawasthi">
-          LinkedIn ↗
-        </a>
-
-        <a href="https://github.com/jonasawasthi">
-          GitHub ↗
-        </a>
-
-        <a href="https://x.com/jonasawasthi">
-          X ↗
-        </a>
-
-        <a href="mailto:hello@jonas.com.np">
-          Email ↗
-        </a>
+      <div class="about-copy">
+        <p>I'm Jonas Awasthi, a Nepal-based software builder, product founder, and digital content creator.</p>
+        <p>I spend my time building Chiyali, exploring software engineering and artificial intelligence, experimenting with new ideas, and learning how the world works.</p>
+        <p>I believe in building useful things, staying curious, and documenting the journey along the way.</p>
       </div>
-
+      <div class="socials about-bottom">
+        <a href="https://np.linkedin.com/in/jonasawasthi">LinkedIn ↗</a>
+        <a href="https://github.com/jonasawasthi">GitHub ↗</a>
+        <a href="https://x.com/jonasawasthi">X ↗</a>
+        <a href="mailto:hello@jonas.com.np">Email ↗</a>
+      </div>
     </section>
 
-    <!-- FOOTER -->
+    <div class="closing">
+      <div class="wish">Wishing you a little wonder this season. ✦</div>
+      <p>Thanks for stopping by. There's always something new being built.</p>
+    </div>
+
     <footer>
-
       <div class="footer-top">
-        <a href="#" class="logo">JONAS<span>.</span></a>
-
-        <div class="footer-note">
-          BUILD. LEARN. SHARE.
-        </div>
+        <a href="#" class="brand"><span class="brand-mark">J</span> JONAS AWASTHI</a>
+        <div class="footer-note">BUILD · LEARN · SHARE</div>
       </div>
-
       <div class="footer-bottom">
         <span>© 2026 Jonas Awasthi. All rights reserved.</span>
         <span>Made with curiosity in Nepal.</span>
       </div>
-
     </footer>
-
   </div>
-
 </body>
 </html>
