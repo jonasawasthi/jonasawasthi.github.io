@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BCA 103 · SOP, POS, Minterms & Maxterms</title>
+<style>
+:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#647089;--line:#e2e7f0;--accent:#465de8;--accent2:#edf0ff;--good:#137a52;--bad:#b43b45;--code:#101827;--shadow:0 10px 30px rgba(26,39,74,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#101827,#202f55 70%,#3449a4);color:#fff;padding:56px 22px 42px}.hero,.layout{max-width:1120px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b8c5ff;font-weight:800}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.045em;margin:16px 0}.hero p{max-width:720px;color:#d9e0f7;font-size:1.08rem}.hero .unit{font-weight:700;color:#c4ceff}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}nav .links{max-width:1120px;margin:auto;display:flex;gap:6px;padding:10px 16px;white-space:nowrap}nav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:700;padding:8px 11px;border-radius:9px}nav a:hover{background:var(--accent2);color:var(--accent)}
+.layout{padding:28px 18px 80px}.intro{background:#eef1ff;border:1px solid #dce2ff;border-radius:16px;padding:18px 20px;margin-bottom:28px}.intro strong{color:#283bba}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin:22px 0;box-shadow:var(--shadow)}h2{font-size:1.65rem;letter-spacing:-.025em;margin:0 0 12px}h3{font-size:1.08rem;margin:24px 0 8px}p{margin:9px 0} .muted{color:var(--muted)}.formula{background:var(--code);color:#f2f5ff;border-radius:12px;padding:16px 18px;margin:14px 0;font:600 1.12rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}.formula small{display:block;color:#aab8dc;font:500 .78rem/1.5 system-ui;margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfcff}.tile b{display:block;margin-bottom:5px}.pill{display:inline-block;border-radius:999px;background:var(--accent2);color:#3347c2;padding:3px 9px;font-size:.75rem;font-weight:800}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:center}th{background:#f1f3fa;font-weight:800}td:first-child,th:first-child{text-align:center}.scroll{overflow-x:auto;border-radius:10px}code{background:#f0f2f8;padding:2px 5px;border-radius:5px;color:#293b9d}.callout{border-left:4px solid var(--accent);background:#f2f4ff;padding:13px 16px;border-radius:0 10px 10px 0;margin:15px 0}.warn{border-left-color:#d18b27;background:#fff8e9}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:7px 0 7px 42px}.steps li:before{content:counter(step);position:absolute;left:0;top:6px;background:var(--accent2);color:var(--accent);font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}.quiz-q{padding:18px 0;border-top:1px solid var(--line)}.quiz-q:first-of-type{border-top:0}.quiz-q p{font-weight:750}.options{display:grid;gap:8px}.options label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer}.options label:hover{border-color:#9aa7ff;background:#fafaff}.feedback{font-size:.9rem;margin-top:8px;font-weight:650}.correct{color:var(--good)}.incorrect{color:var(--bad)}button{border:0;background:var(--accent);color:white;padding:11px 17px;border-radius:10px;font-weight:800;font-size:.92rem;cursor:pointer}button.secondary{background:#edf0f7;color:#29334b;margin-left:7px}.result{font-weight:800;margin-left:12px}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 18px}
+@media(max-width:600px){header{padding:40px 18px 32px}nav .links{padding:8px 10px}nav a{font-size:.8rem;padding:7px 9px}.layout{padding:18px 12px 55px}section{border-radius:14px}.formula{font-size:.96rem}table{font-size:.82rem}th,td{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">BCA 103 · Digital Logic · Unit 2</div>
+<h1>SOP, POS,<br>Minterms &amp; Maxterms</h1>
+<p>Learn the two standard ways to write Boolean functions, how minterms and maxterms work, and how to convert truth tables into canonical expressions.</p>
+<p class="unit">Study batch 02 · Foundations before K-map simplification</p>
+</div></header>
+<nav><div class="links">
+<a href="#start">Start here</a><a href="#sop">SOP</a><a href="#pos">POS</a><a href="#minterms">Minterms</a><a href="#maxterms">Maxterms</a><a href="#canonical">Canonical forms</a><a href="#conversion">Conversions</a><a href="#practice">Practice</a><a href="#revision">Revision</a>
+</div></nav>
+<main class="layout">
+<div class="intro" id="start"><strong>What this batch covers:</strong> SOP, POS and canonical forms; analysing SOP/POS expressions; and determining minterms and maxterms from a truth table or expression.<br><br><strong>Notation:</strong> <code>+</code> means OR, multiplication or adjacency means AND, and <code>′</code> means NOT. Variable order matters when assigning indices: A is the most significant bit, followed by B, then C.</div>
+
+<section id="sop"><h2>1. SOP — Sum of Products</h2>
+<p>SOP means ORing together two or more AND/product terms. Each product term is made by ANDing literals; the product terms are then ORed together.</p>
+<div class="formula">F = AB + A′C + BC</div>
+<div class="grid"><div class="tile"><span class="pill">Product term 1</span><b>AB</b>A AND B</div><div class="tile"><span class="pill">Product term 2</span><b>A′C</b>NOT A AND C</div><div class="tile"><span class="pill">Sum of products</span><b>AB + A′C</b>OR the product terms together</div></div>
+<h3>How to recognise SOP</h3><ul><li>Terms are products (AND terms).</li><li>Those product terms are connected by OR (<code>+</code>).</li><li>Example: <code>AB + CD + A′C</code>.</li></ul>
+<div class="callout"><b>Memory trick:</b> SOP = AND first, OR after. Build product terms, then OR them together.</div>
+</section>
+
+<section id="pos"><h2>2. POS — Product of Sums</h2>
+<p>POS means ANDing together two or more OR/sum terms. Each sum term is made by ORing literals; the sum terms are then ANDed together.</p>
+<div class="formula">F = (A+B)(A′+C)(B+C′)</div>
+<div class="grid"><div class="tile"><span class="pill">Sum term 1</span><b>(A+B)</b>A OR B</div><div class="tile"><span class="pill">Sum term 2</span><b>(A′+C)</b>NOT A OR C</div><div class="tile"><span class="pill">Product of sums</span><b>(A+B)(C+D)</b>AND the sum terms together</div></div>
+<h3>How to recognise POS</h3><ul><li>Terms are sums (OR terms), usually shown in brackets.</li><li>Those sum terms are connected by AND (multiplication).</li><li>Example: <code>(A+B)(C+D′)(A′+C)</code>.</li></ul>
+<div class="callout"><b>Memory trick:</b> POS = OR first, AND after. Build sum terms, then AND them together.</div>
+</section>
+
+<section><h2>3. SOP vs POS at a glance</h2><div class="scroll"><table><thead><tr><th>Feature</th><th>SOP</th><th>POS</th></tr></thead><tbody>
+<tr><td>Full name</td><td>Sum of Products</td><td>Product of Sums</td></tr><tr><td>Inside each term</td><td>AND / product</td><td>OR / sum</td></tr><tr><td>Between terms</td><td>OR (+)</td><td>AND (·)</td></tr><tr><td>Typical appearance</td><td>AB + A′C</td><td>(A+B)(A′+C)</td></tr><tr><td>Canonical rows</td><td>Rows where F=1</td><td>Rows where F=0</td></tr>
+</tbody></table></div><div class="callout warn"><b>Don't mix these up:</b> “Sum” in SOP refers to ORing product terms. “Product” in POS refers to ANDing sum terms. It does not mean ordinary arithmetic.</div></section>
+
+<section id="minterms"><h2>4. Minterms</h2><p>A <b>minterm</b> is an AND/product term containing every variable exactly once, either complemented or uncomplemented. For n variables, a minterm corresponds to exactly one truth-table row where its value is 1.</p>
+<h3>How to write a minterm from a binary row</h3><ul><li>Bit 0 → write the variable complemented (′).</li><li>Bit 1 → write the variable uncomplemented.</li><li>AND all the literals together.</li></ul>
+<div class="scroll"><table><thead><tr><th>Decimal index</th><th>ABC</th><th>Minterm</th></tr></thead><tbody>
+<tr><td>0</td><td>000</td><td>A′B′C′</td></tr><tr><td>1</td><td>001</td><td>A′B′C</td></tr><tr><td>2</td><td>010</td><td>A′BC′</td></tr><tr><td>3</td><td>011</td><td>A′BC</td></tr><tr><td>4</td><td>100</td><td>AB′C′</td></tr><tr><td>5</td><td>101</td><td>AB′C</td></tr><tr><td>6</td><td>110</td><td>ABC′</td></tr><tr><td>7</td><td>111</td><td>ABC</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Example:</b> Row 101 means A=1, B=0, C=1. Therefore the minterm is <b>AB′C</b>. Its index is binary 101 = decimal 5, so it is called m5.</div>
+<h3>Minterm notation</h3><div class="formula">F(A,B,C) = Σm(1,3,5,7)<small>Read: OR together minterms 1, 3, 5 and 7.</small>F = A′B′C + A′BC + AB′C + ABC</div>
+<p>The symbol Σ (sigma) means sum/OR. Lowercase <code>m</code> identifies minterms. The listed indices are the truth-table rows where F=1.</p>
+</section>
+
+<section id="maxterms"><h2>5. Maxterms</h2><p>A <b>maxterm</b> is an OR/sum term containing every variable exactly once, either complemented or uncomplemented. For n variables, a maxterm corresponds to exactly one truth-table row where its value is 0.</p>
+<h3>How to write a maxterm from a binary row</h3><ul><li>Bit 0 → write the variable uncomplemented.</li><li>Bit 1 → write the variable complemented (′).</li><li>OR all the literals together inside brackets.</li></ul>
+<div class="scroll"><table><thead><tr><th>Decimal index</th><th>ABC</th><th>Maxterm</th></tr></thead><tbody>
+<tr><td>0</td><td>000</td><td>(A+B+C)</td></tr><tr><td>1</td><td>001</td><td>(A+B+C′)</td></tr><tr><td>2</td><td>010</td><td>(A+B′+C)</td></tr><tr><td>3</td><td>011</td><td>(A+B′+C′)</td></tr><tr><td>4</td><td>100</td><td>(A′+B+C)</td></tr><tr><td>5</td><td>101</td><td>(A′+B+C′)</td></tr><tr><td>6</td><td>110</td><td>(A′+B′+C)</td></tr><tr><td>7</td><td>111</td><td>(A′+B′+C′)</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Example:</b> Row 101 means A=1, B=0, C=1. For a maxterm, reverse the minterm writing rule: <b>(A′+B+C′)</b>. This is M5. It evaluates to 0 for exactly row 101.</div>
+<h3>Maxterm notation</h3><div class="formula">F(A,B,C) = ΠM(0,2,4,6)<small>Read: AND together maxterms 0, 2, 4 and 6.</small>F = M0 · M2 · M4 · M6</div>
+<p>The symbol Π (capital pi) means product/AND. Capital <code>M</code> identifies maxterms. The listed indices are the truth-table rows where F=0.</p>
+</section>
+
+<section id="canonical"><h2>6. Canonical SOP and canonical POS</h2><p><b>Canonical</b> means every term contains every variable in the function exactly once. A canonical expression is also called a standard form.</p>
+<div class="grid"><div class="tile"><span class="pill">Canonical SOP</span><div class="formula">F = Σm(indices where F=1)</div>OR together the minterms for every truth-table row where the output is 1. Every product term contains all variables.</div><div class="tile"><span class="pill">Canonical POS</span><div class="formula">F = ΠM(indices where F=0)</div>AND together the maxterms for every truth-table row where the output is 0. Every sum term contains all variables.</div></div>
+<h3>Worked truth table</h3><p>Consider this function. Use A as the most significant bit, then B, then C.</p>
+<div class="scroll"><table><thead><tr><th>Index</th><th>A</th><th>B</th><th>C</th><th>F</th><th>Choose for</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Maxterm M0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>Minterm m1</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>Minterm m2</td></tr><tr><td>3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>Maxterm M3</td></tr><tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td><td>Maxterm M4</td></tr><tr><td>5</td><td>1</td><td>0</td><td>1</td><td>1</td><td>Minterm m5</td></tr><tr><td>6</td><td>1</td><td>1</td><td>0</td><td>0</td><td>Maxterm M6</td></tr><tr><td>7</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Minterm m7</td></tr>
+</tbody></table></div>
+<h3>Canonical SOP — use the rows where F=1</h3><p>Output 1 occurs at indices 1, 2, 5 and 7.</p><div class="formula">F = Σm(1,2,5,7)<br>= A′B′C + A′BC′ + AB′C + ABC</div>
+<h3>Canonical POS — use the rows where F=0</h3><p>Output 0 occurs at indices 0, 3, 4 and 6.</p><div class="formula">F = ΠM(0,3,4,6)<br>= (A+B+C)(A+B′+C′)(A′+B+C)(A′+B′+C)</div>
+<div class="callout"><b>Key rule:</b> For the same truth table, canonical SOP uses every 1-row; canonical POS uses every 0-row. They represent exactly the same function.</div>
+</section>
+
+<section id="conversion"><h2>7. Converting between forms</h2>
+<h3>A. From a truth table to canonical SOP</h3><ol class="steps"><li>Find all rows where F=1.</li><li>Convert each row's binary input into its minterm.</li><li>OR the minterms together.</li></ol>
+<h3>B. From a truth table to canonical POS</h3><ol class="steps"><li>Find all rows where F=0.</li><li>Convert each row's binary input into its maxterm.</li><li>AND the maxterms together.</li></ol>
+<h3>C. From canonical SOP notation to canonical POS notation</h3><p>For a function with n variables, list all indices from 0 to 2<sup>n</sup>−1. The indices not present in the minterm list are the zero-output rows, so they become maxterm indices.</p>
+<div class="formula">F(A,B,C)=Σm(1,2,5,7)<br>All indices: 0,1,2,3,4,5,6,7<br>Missing indices: 0,3,4,6<br>F(A,B,C)=ΠM(0,3,4,6)</div>
+<h3>D. Expanding a non-canonical SOP term</h3><p>If a product term is missing a variable, multiply it by <code>(X+X′)=1</code> to introduce that variable.</p><div class="formula">AB = AB(C+C′) = ABC + ABC′</div>
+<p>Likewise, for a missing variable in a POS sum term, use <code>X·X′=0</code> and the identity <code>(S+X)(S+X′)=S</code>.</p><div class="formula">(A+B) = (A+B+C)(A+B+C′)</div>
+<div class="callout warn"><b>Watch out:</b> A normal SOP/POS expression is not automatically canonical. Check whether every term contains every variable exactly once.</div>
+</section>
+
+<section id="practice"><h2>8. Check your understanding</h2><p class="muted">Choose an answer, then check it. These questions test recognition, indexing and conversion.</p>
+<form id="quiz">
+<div class="quiz-q"><p>1. Which expression is in SOP form?</p><div class="options">
+<label><input type="radio" name="q1" value="a">(A+B)(C+D)</label><label><input type="radio" name="q1" value="b">AB + CD + A′C</label><label><input type="radio" name="q1" value="c">(A+B)(C+D)AB</label></div><div class="feedback" id="f1"></div></div>
+<div class="quiz-q"><p>2. Which truth-table rows are used to form canonical SOP?</p><div class="options">
+<label><input type="radio" name="q2" value="a">Rows where F=0</label><label><input type="radio" name="q2" value="b">Rows where F=1</label><label><input type="radio" name="q2" value="c">Every row regardless of F</label><label><input type="radio" name="q2" value="d">Only the first row</label></div><div class="feedback" id="f2"></div></div>
+<div class="quiz-q"><p>3. For input ABC = 010, what is the minterm?</p><div class="options">
+<label><input type="radio" name="q3" value="a">A′BC′</label><label><input type="radio" name="q3" value="b">A+B′+C</label><label><input type="radio" name="q3" value="c">AB′C</label><label><input type="radio" name="q3" value="d">A′+B+C′</label></div><div class="feedback" id="f3"></div></div>
+<div class="quiz-q"><p>4. For input ABC = 101, what is the maxterm?</p><div class="options">
+<label><input type="radio" name="q4" value="a">AB′C</label><label><input type="radio" name="q4" value="b">A′BC′</label><label><input type="radio" name="q4" value="c">(A′+B+C′)</label><label><input type="radio" name="q4" value="d">(A′+B+C)</label></div><div class="feedback" id="f4"></div></div>
+<div class="quiz-q"><p>5. What does F(A,B,C)=ΠM(0,2,4) tell you?</p><div class="options">
+<label><input type="radio" name="q5" value="a">OR minterms 0,2,4</label><label><input type="radio" name="q5" value="b">AND maxterms 0,2,4</label><label><input type="radio" name="q5" value="c">F=1 at 0,2,4</label><label><input type="radio" name="q5" value="d">There are four variables</label></div><div class="feedback" id="f5"></div></div>
+<div class="quiz-q"><p>6. If F=Σm(1,2,5,7) for three variables, which indices form its canonical POS?</p><div class="options">
+<label><input type="radio" name="q6" value="a">ΠM(1,2,5,7)</label><label><input type="radio" name="q6" value="b">ΠM(0,3,4,6)</label><label><input type="radio" name="q6" value="c">Σm(0,3,4,6)</label><label><input type="radio" name="q6" value="d">ΠM(0,1,2,3)</label></div><div class="feedback" id="f6"></div></div>
+<div class="quiz-q"><p>7. What makes an SOP expression canonical?</p><div class="options">
+<label><input type="radio" name="q7" value="a">It has exactly two terms</label><label><input type="radio" name="q7" value="b">Every product term contains every variable exactly once</label><label><input type="radio" name="q7" value="c">It contains no complemented variables</label><label><input type="radio" name="q7" value="d">It has only one variable</label></div><div class="feedback" id="f7"></div></div>
+<button type="button" onclick="checkQuiz()">Check answers</button><button type="reset" class="secondary" onclick="resetQuiz()">Reset</button><span class="result" id="score"></span>
+</form>
+</section>
+
+<section id="revision"><h2>9. Final revision sheet</h2><div class="scroll"><table><thead><tr><th>Concept</th><th>Remember</th></tr></thead><tbody>
+<tr><td>SOP</td><td>Product terms joined by OR</td></tr><tr><td>POS</td><td>Sum terms joined by AND</td></tr><tr><td>Minterm</td><td>AND of all variables; equals 1 on one row</td></tr><tr><td>Maxterm</td><td>OR of all variables; equals 0 on one row</td></tr><tr><td>Canonical SOP</td><td>Σm(indices where F=1)</td></tr><tr><td>Canonical POS</td><td>ΠM(indices where F=0)</td></tr><tr><td>Minterm bit rule</td><td>0 → complemented; 1 → uncomplemented</td></tr><tr><td>Maxterm bit rule</td><td>0 → uncomplemented; 1 → complemented</td></tr>
+</tbody></table></div>
+<div class="callout"><b>Ready to move on when you can:</b> identify SOP and POS; generate minterms and maxterms from binary rows; convert a truth table into canonical SOP and POS; and find the complementary index list without mixing up Σm and ΠM.</div>
+</section>
+</main>
+<footer>BCA 103 · Digital Logic · Unit 2 study notes aligned to the TU BCA 2025 syllabus.</footer>
+<script>
+const key={q1:'b',q2:'b',q3:'a',q4:'c',q5:'b',q6:'b',q7:'b'};
+const explain={
+q1:'SOP has product (AND) terms joined by OR. AB + CD + A′C matches that pattern.',
+q2:'Canonical SOP selects every row where the output F is 1.',
+q3:'010 means A=0, B=1, C=0. For a minterm, 0 is complemented and 1 stays normal: A′BC′.',
+q4:'101 means A=1, B=0, C=1. For a maxterm, 1 is complemented and 0 stays normal: (A′+B+C′).',
+q5:'Π means AND/product, and capital M identifies maxterms.',
+q6:'The missing indices from 0 through 7 are 0, 3, 4 and 6. Those are the zero-output rows.',
+q7:'Canonical means every term contains every variable exactly once.'
+};
+function checkQuiz(){let score=0;for(const q in key){const chosen=document.querySelector(`input[name="${q}"]:checked`);const box=document.getElementById('f'+q.slice(1));if(!chosen){box.textContent='Choose an answer first.';box.className='feedback';continue;}if(chosen.value===key[q]){score++;box.textContent='Correct. '+explain[q];box.className='feedback correct';}else{box.textContent='Not quite. '+explain[q];box.className='feedback incorrect';}}document.getElementById('score').textContent=`Score: ${score}/7`;}
+function resetQuiz(){setTimeout(()=>{document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.getElementById('score').textContent='';},0);}
+</script>
+</body></html>
