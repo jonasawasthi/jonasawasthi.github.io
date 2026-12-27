@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>Unit 2 — Boolean Algebra | BCA 103</title>
+  <meta name="description" content="BCA 103 Digital Logic — Unit 2 study notes, Boolean Algebra and Logic Simplification.">
+
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #101621;
+      --surface2: #151e2c;
+      --border: #243044;
+      --text: #edf2fa;
+      --muted: #8e9bad;
+      --accent: #9b8cff;
+      --accent2: #63d9bd;
+      --blue: #73b9ff;
+      --orange: #ffbd78;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, #29234c 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 40px, 1000px);
+      margin: auto;
+    }
+
+    nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      font-size: 17px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      padding: 76px 0 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent2);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--accent2);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent2);
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      letter-spacing: -3px;
+      line-height: 1.06;
+      max-width: 750px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 590px;
+      margin-top: 20px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #111825;
+      border-radius: 100px;
+      padding: 7px 13px;
+      color: #b8c3d3;
+      font-size: 12px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 30px 0 18px;
+    }
+
+    .section-heading h2 {
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .note {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 220px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: linear-gradient(145deg, var(--surface2), var(--surface));
+      transition: transform .2s, border-color .2s, background .2s;
+      overflow: hidden;
+    }
+
+    .note:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      background: #192235;
+    }
+
+    .note::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      right: -45px;
+      top: -45px;
+      border-radius: 50%;
+      background: var(--glow);
+      filter: blur(55px);
+      opacity: .18;
+      pointer-events: none;
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .number {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--note-color);
+      letter-spacing: 1px;
+    }
+
+    .symbol {
+      font-size: 27px;
+      color: var(--note-color);
+      font-weight: 700;
+      opacity: .9;
+    }
+
+    .note h3 {
+      font-size: 21px;
+      letter-spacing: -.5px;
+      margin-bottom: 8px;
+    }
+
+    .note p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 370px;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      font-size: 10px;
+      color: #b5c1d1;
+      background: #202b3b;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .open {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--note-color);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .arrow {
+      font-size: 20px;
+      transition: transform .2s;
+    }
+
+    .note:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    .note:nth-child(1) {
+      --note-color: #b49cff;
+      --glow: #9575ff;
+    }
+
+    .note:nth-child(2) {
+      --note-color: #70c8ff;
+      --glow: #399bff;
+    }
+
+    .note:nth-child(3) {
+      --note-color: #64dfbd;
+      --glow: #35d6a9;
+    }
+
+    .note:nth-child(4) {
+      --note-color: #ffbd78;
+      --glow: #ff9d42;
+    }
+
+    .study-path {
+      margin-top: 36px;
+      padding: 23px;
+      border: 1px solid var(--border);
+      background: #101621;
+      border-radius: 15px;
+    }
+
+    .study-path h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .study-path p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .study-path strong {
+      color: var(--text);
+    }
+
+    footer {
+      margin-top: 65px;
+      padding: 25px 0 35px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 28px, 1000px);
+      }
+
+      .hero {
+        padding-top: 55px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .notes {
+        grid-template-columns: 1fr;
+      }
+
+      .note {
+        min-height: 205px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <nav>
+      <a class="brand" href="https://jonasawasthi.github.io">
+        jonas<span>awasthi</span>
+      </a>
+      <div class="nav-right">BCA 103 · Digital Logic</div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">First Semester · Unit 02</div>
+
+      <h1>Boolean Algebra<br><span>& Logic Simplification.</span></h1>
+
+      <p class="intro">
+        From Boolean laws to simplified logic circuits.
+        A structured collection of notes to understand, practise,
+        and master the second unit of Digital Logic.
+      </p>
+
+      <div class="meta">
+        <span class="pill">TU · BCA 2025</span>
+        <span class="pill">BCA 103</span>
+        <span class="pill">4 Study Notes</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="section-heading">
+        <h2>Explore the notes</h2>
+        <p>Follow the sequence from 01 to 04</p>
+      </div>
+
+      <div class="notes">
+
+        <a class="note" href="./1.html">
+          <div class="note-top">
+            <span class="number">NOTE 01</span>
+            <span class="symbol">A+B</span>
+          </div>
+
+          <h3>Boolean Algebra</h3>
+          <p>
+            Understand Boolean postulates, fundamental laws,
+            theorems, De Morgan's laws, duality and algebraic simplification.
+          </p>
+
+          <div class="topics">
+            <span class="tag">Postulates</span>
+            <span class="tag">Boolean Laws</span>
+            <span class="tag">De Morgan</span>
+            <span class="tag">Duality</span>
+          </div>
+
+          <div class="open">
+            <span>Open notes</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="note" href="./2.html">
+          <div class="note-top">
+            <span class="number">NOTE 02</span>
+            <span class="symbol">Σ Π</span>
+          </div>
+
+          <h3>SOP, POS & Canonical Forms</h3>
+          <p>
+            Learn standard expressions, minterms, maxterms,
+            truth-table conversion and canonical SOP/POS representation.
+          </p>
+
+          <div class="topics">
+            <span class="tag">SOP</span>
+            <span class="tag">POS</span>
+            <span class="tag">Minterms</span>
+            <span class="tag">Maxterms</span>
+          </div>
+
+          <div class="open">
+            <span>Open notes</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="note" href="./3.html">
+          <div class="note-top">
+            <span class="number">NOTE 03</span>
+            <span class="symbol">K-map</span>
+          </div>
+
+          <h3>Karnaugh Maps</h3>
+          <p>
+            Simplify Boolean functions visually using K-map grouping,
+            adjacency, don't-care conditions and different variable maps.
+          </p>
+
+          <div class="topics">
+            <span class="tag">2 Variables</span>
+            <span class="tag">3 Variables</span>
+            <span class="tag">4 Variables</span>
+            <span class="tag">5 Variables</span>
+            <span class="tag">Don't Cares</span>
+          </div>
+
+          <div class="open">
+            <span>Open notes</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="note" href="./4.html">
+          <div class="note-top">
+            <span class="number">NOTE 04</span>
+            <span class="symbol">↓ ↑</span>
+          </div>
+
+          <h3>Quine–McCluskey & Logic Gates</h3>
+          <p>
+            Study tabular minimisation, prime implicants,
+            essential prime implicants and NAND-only / NOR-only implementation.
+          </p>
+
+          <div class="topics">
+            <span class="tag">Tabular Method</span>
+            <span class="tag">Prime Implicants</span>
+            <span class="tag">Minimum Cover</span>
+            <span class="tag">NAND / NOR</span>
+          </div>
+
+          <div class="open">
+            <span>Open notes</span>
+            <span class="arrow">↗</span>
+          </div>
+        </a>
+
+      </div>
+
+      <section class="study-path">
+        <h3>Suggested learning sequence</h3>
+        <p>
+          <strong>01 → 02 → 03 → 04</strong><br>
+          First understand the algebraic rules, then learn how
+          functions are represented, simplify them with K-maps,
+          and finally learn the tabular minimisation method and
+          hardware implementation.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 jonasawasthi · Learning in public.</span>
+      <a href="../index.html">← BCA 103 Home</a>
+    </footer>
+
+  </div>
+</body>
+</html>
