@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCA 103 · Five-Variable Karnaugh Maps</title>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root {
+  --bg: #f5f7fb;
+  --paper: #fff;
+  --ink: #182230;
+  --muted: #5c6878;
+  --line: #dce3ec;
+  --accent: #3157c8;
+  --soft: #edf2ff;
+  --good: #e9f7ef;
+  --warn: #fff6df;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 28px 18px 60px;
+}
+.hero {
+  background: #17243a;
+  color: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+}
+.kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b9c9ef;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  margin: 0.35rem 0 1rem;
+}
+h2 { font-size: 1.45rem; margin: 0 0 12px; }
+h3 { font-size: 1.08rem; margin: 18px 0 8px; }
+p { margin: 8px 0; }
+.muted { color: var(--muted); }
+.hero p { color: #dbe4f5; max-width: 720px; }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 3px 12px #17243a08;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.callout {
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.warning {
+  background: var(--warn);
+  border-left: 4px solid #d69a17;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.formula {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  background: #f0f3f8;
+  padding: 12px 16px;
+  border-radius: 10px;
+  display: inline-block;
+  margin: 8px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px;
+  text-align: center;
+}
+th { background: #f0f3f8; }
+.mapwrap { overflow-x: auto; }
+.maps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 16px;
+  min-width: 560px;
+}
+.maptitle {
+  text-align: center;
+  font-weight: 750;
+  margin-bottom: 8px;
+}
+.kmap { width: 100%; table-layout: fixed; }
+.kmap th, .kmap td { padding: 10px 4px; }
+.kmap td { height: 48px; font-weight: 700; }
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+.steps li {
+  counter-increment: step;
+  margin: 12px 0;
+  padding-left: 44px;
+  position: relative;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  line-height: 30px;
+  font-weight: 700;
+}
+.small { font-size: 0.92rem; }
+.tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #eef1f6;
+  color: #465267;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+footer {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: center;
+  margin-top: 28px;
+}
+details {
+  margin: 10px 0;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  main { padding: 14px 10px 40px; }
+  .card { padding: 16px; }
+  .hero { padding: 22px; }
+  .maps { min-width: 0; grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kicker">BCA 103 · Digital Logic · Unit 2</div>
+  <h1>Five-Variable<br>Karnaugh Maps</h1>
+  <p>A focused guide to simplifying Boolean functions with five variables. This document covers only five-variable K-maps — not Quine–McCluskey.</p>
+  <span class="tag">Prerequisite: 4-variable K-map</span>
+</header>
+
+<section class="card">
+  <h2>1. What changes when we move to five variables?</h2>
+  <p>With four variables, there are \(2^4 = 16\) input combinations and one 4×4 K-map.</p>
+  <p>With five variables, there are \(2^5 = 32\) combinations. We use <b>two linked 4×4 maps</b>, one for each value of the fifth variable.</p>
+  <div class="grid">
+    <div class="callout"><b>Map 1</b><br>E = 0<br>Contains the even-numbered minterms: 0, 2, 4, …, 30.</div>
+    <div class="callout"><b>Map 2</b><br>E = 1<br>Contains the odd-numbered minterms: 1, 3, 5, …, 31.</div>
+  </div>
+  <p class="muted small">This assumes the variable order is F(A,B,C,D,E), so E is the least-significant bit when converting a minterm index to binary.</p>
+</section>
+
+<section class="card">
+  <h2>2. The two-map layout</h2>
+  <p>Each map is an ordinary four-variable K-map. Put <b>AB</b> on the rows and <b>CD</b> on the columns. Both axes use Gray-code order: <b>00, 01, 11, 10</b>.</p>
+  <div class="mapwrap">
+    <div class="maps">
+      <div>
+        <div class="maptitle">Map E = 0</div>
+        <table class="kmap">
+          <tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>00</th><td>m₀</td><td>m₂</td><td>m₆</td><td>m₄</td></tr>
+          <tr><th>01</th><td>m₈</td><td>m₁₀</td><td>m₁₄</td><td>m₁₂</td></tr>
+          <tr><th>11</th><td>m₂₄</td><td>m₂₆</td><td>m₃₀</td><td>m₂₈</td></tr>
+          <tr><th>10</th><td>m₁₆</td><td>m₁₈</td><td>m₂₂</td><td>m₂₀</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="maptitle">Map E = 1</div>
+        <table class="kmap">
+          <tr><th>AB \ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          <tr><th>00</th><td>m₁</td><td>m₃</td><td>m₇</td><td>m₅</td></tr>
+          <tr><th>01</th><td>m₉</td><td>m₁₁</td><td>m₁₅</td><td>m₁₃</td></tr>
+          <tr><th>11</th><td>m₂₅</td><td>m₂₇</td><td>m₃₁</td><td>m₂₉</td></tr>
+          <tr><th>10</th><td>m₁₇</td><td>m₁₉</td><td>m₂₃</td><td>m₂₁</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="callout"><b>Important:</b> Matching cells in the two maps are adjacent. For example, m₀ and m₁ differ only in E, so they can be grouped together across the maps.</div>
+</section>
+
+<section class="card">
+  <h2>3. Grouping rules</h2>
+  <p>The rules are the same as the 2-, 3- and 4-variable K-maps you already learned. The only new idea is that a group can cross between the two maps.</p>
+  <div class="grid">
+    <div>
+      <h3>Valid group sizes</h3>
+      <p><b>1, 2, 4, 8, 16</b> cells only.</p>
+    </div>
+    <div>
+      <h3>Adjacency</h3>
+      <p>Horizontal, vertical, wrap-around, and between matching cells of the two maps. Never diagonal.</p>
+    </div>
+    <div>
+      <h3>SOP</h3>
+      <p>Place 1s and group the 1s. Every required 1 must be covered.</p>
+    </div>
+    <div>
+      <h3>POS</h3>
+      <p>Place 0s and group the 0s. Every required 0 must be covered.</p>
+    </div>
+  </div>
+  <h3>How many variables disappear?</h3>
+  <table>
+    <tr><th>Group size</th><th>Variables eliminated</th><th>Variables remaining</th></tr>
+    <tr><td>2</td><td>1</td><td>4</td></tr>
+    <tr><td>4</td><td>2</td><td>3</td></tr>
+    <tr><td>8</td><td>3</td><td>2</td></tr>
+    <tr><td>16</td><td>4</td><td>1</td></tr>
+  </table>
+  <p>Keep only the variables that stay constant throughout a group.</p>
+</section>
+
+<section class="card">
+  <h2>4. Worked example</h2>
+  <p>Simplify:</p>
+  <div class="formula">F(A,B,C,D,E) = Σm(0, 1, 2, 3, 16, 17, 18, 19)</div>
+  <ol class="steps">
+    <li>
+      <b>Write each minterm in five-bit binary (ABCDE).</b>
+      <table>
+        <tr><th>Minterm</th><th>ABCDE</th></tr>
+        <tr><td>m₀</td><td>00000</td></tr>
+        <tr><td>m₁</td><td>00001</td></tr>
+        <tr><td>m₂</td><td>00010</td></tr>
+        <tr><td>m₃</td><td>00011</td></tr>
+        <tr><td>m₁₆</td><td>10000</td></tr>
+        <tr><td>m₁₇</td><td>10001</td></tr>
+        <tr><td>m₁₈</td><td>10010</td></tr>
+        <tr><td>m₁₉</td><td>10011</td></tr>
+      </table>
+    </li>
+    <li><b>Compare the bit columns.</b> A changes (0/1), B stays 0, C stays 0, D changes (0/1), and E changes (0/1).</li>
+    <li><b>Keep only the fixed variables.</b> B = 0 gives B′. C = 0 gives C′. A, D and E disappear because they change.</li>
+  </ol>
+  <div class="formula">F = B′C′</div>
+  <p class="muted small">This is a group of eight minterms. A group of eight eliminates three of the five variables, leaving two literals.</p>
+</section>
+
+<section class="card">
+  <h2>5. Reading the final expression</h2>
+  <p>For SOP, the rule has not changed:</p>
+  <table>
+    <tr><th>Variable across a 1-group</th><th>Write in the product term</th></tr>
+    <tr><td>Always 0</td><td>Complemented (A′)</td></tr>
+    <tr><td>Always 1</td><td>Uncomplemented (A)</td></tr>
+    <tr><td>Changes</td><td>Eliminate it</td></tr>
+  </table>
+  <p>For POS, group 0s instead:</p>
+  <table>
+    <tr><th>Variable across a 0-group</th><th>Write in the sum term</th></tr>
+    <tr><td>Always 0</td><td>Uncomplemented (A)</td></tr>
+    <tr><td>Always 1</td><td>Complemented (A′)</td></tr>
+    <tr><td>Changes</td><td>Eliminate it</td></tr>
+  </table>
+</section>
+
+<section class="card">
+  <h2>6. Common mistakes</h2>
+  <ul>
+    <li>Using ordinary binary order instead of Gray-code order. Use 00, 01, 11, 10.</li>
+    <li>Forgetting that corresponding cells across E = 0 and E = 1 maps are adjacent.</li>
+    <li>Grouping diagonal cells. Diagonal cells are not adjacent.</li>
+    <li>Making groups of 3, 5, 6, etc. Only powers of two are valid.</li>
+    <li>Keeping a variable even though it changes within the group.</li>
+    <li>Forgetting the bit order. For F(A,B,C,D,E), E is the last/rightmost bit.</li>
+  </ul>
+  <div class="warning">
+    <b>Indexing check:</b> With the order ABCDE, E = 0 means an even minterm index and E = 1 means an odd index. So the two maps are <em>not</em> minterms 0–15 and 16–31; those ranges would split on A, not E.
+  </div>
+</section>
+
+<section class="card">
+  <h2>7. Practice</h2>
+  <p>Try these without looking at the answers first.</p>
+
+  <h3>Question 1</h3>
+  <p>Simplify F(A,B,C,D,E) = Σm(0, 1, 4, 5, 16, 17, 20, 21).</p>
+  <details>
+    <summary>Show answer and reasoning</summary>
+    <p>Binary minterms:</p>
+    <p>0 = 00000, 1 = 00001, 4 = 00100, 5 = 00101, 16 = 10000, 17 = 10001, 20 = 10100, 21 = 10101.</p>
+    <p>A, C and E change; B = 0 and D = 0 stay fixed. Therefore <b>F = B′D′</b>.</p>
+  </details>
+
+  <h3>Question 2</h3>
+  <p>In a group of 16 cells in a five-variable K-map, how many variables remain?</p>
+  <details>
+    <summary>Show answer</summary>
+    <p>One variable remains because a group of 16 eliminates four variables.</p>
+  </details>
+
+  <h3>Question 3</h3>
+  <p>Are m₁₀ and m₁₁ adjacent in the five-variable map?</p>
+  <details>
+    <summary>Show answer</summary>
+    <p>Yes. 01010 and 01011 differ only in E.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>8. Quick revision</h2>
+  <table>
+    <tr><th>Remember</th><th>Five-variable K-map</th></tr>
+    <tr><td>Total combinations</td><td>32</td></tr>
+    <tr><td>Maps used</td><td>Two 4×4 maps</td></tr>
+    <tr><td>Fifth variable</td><td>One map for 0, one for 1</td></tr>
+    <tr><td>Cell order</td><td>Gray code: 00, 01, 11, 10</td></tr>
+    <tr><td>Valid group sizes</td><td>1, 2, 4, 8, 16</td></tr>
+    <tr><td>New adjacency</td><td>Matching cells across the two maps</td></tr>
+    <tr><td>Core method</td><td>Same grouping and reading rules as before</td></tr>
+  </table>
+  <p><b>What you should be able to do:</b> draw the two maps, place minterms, group across maps, and derive the simplified expression by keeping only fixed variables.</p>
+</section>
+
+<footer>BCA 103 · Digital Logic · Unit 2 · Five-variable K-map notes only</footer>
+</main>
+</body>
+</html>
