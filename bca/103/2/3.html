@@ -2,132 +2,261 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>BCA 103 · SOP, POS, Minterms & Maxterms</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCA 103 — Karnaugh Maps (K-Maps) Study Guide</title>
 <style>
-:root{--bg:#f4f6fb;--paper:#fff;--ink:#172033;--muted:#647089;--line:#e2e7f0;--accent:#465de8;--accent2:#edf0ff;--good:#137a52;--bad:#b43b45;--code:#101827;--shadow:0 10px 30px rgba(26,39,74,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:linear-gradient(135deg,#101827,#202f55 70%,#3449a4);color:#fff;padding:56px 22px 42px}.hero,.layout{max-width:1120px;margin:auto}.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#b8c5ff;font-weight:800}.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.045em;margin:16px 0}.hero p{max-width:720px;color:#d9e0f7;font-size:1.08rem}.hero .unit{font-weight:700;color:#c4ceff}
-nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow-x:auto}nav .links{max-width:1120px;margin:auto;display:flex;gap:6px;padding:10px 16px;white-space:nowrap}nav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:700;padding:8px 11px;border-radius:9px}nav a:hover{background:var(--accent2);color:var(--accent)}
-.layout{padding:28px 18px 80px}.intro{background:#eef1ff;border:1px solid #dce2ff;border-radius:16px;padding:18px 20px;margin-bottom:28px}.intro strong{color:#283bba}
-section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin:22px 0;box-shadow:var(--shadow)}h2{font-size:1.65rem;letter-spacing:-.025em;margin:0 0 12px}h3{font-size:1.08rem;margin:24px 0 8px}p{margin:9px 0} .muted{color:var(--muted)}.formula{background:var(--code);color:#f2f5ff;border-radius:12px;padding:16px 18px;margin:14px 0;font:600 1.12rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}.formula small{display:block;color:#aab8dc;font:500 .78rem/1.5 system-ui;margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}.tile{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fbfcff}.tile b{display:block;margin-bottom:5px}.pill{display:inline-block;border-radius:999px;background:var(--accent2);color:#3347c2;padding:3px 9px;font-size:.75rem;font-weight:800}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:center}th{background:#f1f3fa;font-weight:800}td:first-child,th:first-child{text-align:center}.scroll{overflow-x:auto;border-radius:10px}code{background:#f0f2f8;padding:2px 5px;border-radius:5px;color:#293b9d}.callout{border-left:4px solid var(--accent);background:#f2f4ff;padding:13px 16px;border-radius:0 10px 10px 0;margin:15px 0}.warn{border-left-color:#d18b27;background:#fff8e9}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:7px 0 7px 42px}.steps li:before{content:counter(step);position:absolute;left:0;top:6px;background:var(--accent2);color:var(--accent);font-weight:800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center}.quiz-q{padding:18px 0;border-top:1px solid var(--line)}.quiz-q:first-of-type{border-top:0}.quiz-q p{font-weight:750}.options{display:grid;gap:8px}.options label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer}.options label:hover{border-color:#9aa7ff;background:#fafaff}.feedback{font-size:.9rem;margin-top:8px;font-weight:650}.correct{color:var(--good)}.incorrect{color:var(--bad)}button{border:0;background:var(--accent);color:white;padding:11px 17px;border-radius:10px;font-weight:800;font-size:.92rem;cursor:pointer}button.secondary{background:#edf0f7;color:#29334b;margin-left:7px}.result{font-weight:800;margin-left:12px}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:28px 18px}
-@media(max-width:600px){header{padding:40px 18px 32px}nav .links{padding:8px 10px}nav a{font-size:.8rem;padding:7px 9px}.layout{padding:18px 12px 55px}section{border-radius:14px}.formula{font-size:.96rem}table{font-size:.82rem}th,td{padding:7px 8px}}
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#637089;--line:#dce3ee;--blue:#2457c5;--blue2:#eaf0ff;--green:#147a53;--greenbg:#e9f7f0;--amber:#8a5a00;--amberbg:#fff5dc;--red:#a12d35;--shadow:0 8px 28px rgba(24,42,75,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142d62,#285bc1);color:white;padding:44px 20px 36px}.wrap{max-width:1100px;margin:auto;padding:0 18px}header h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:10px 0}header p{max-width:820px;color:#e1eaff;margin:0}.tag{display:inline-block;border:1px solid #ffffff66;border-radius:999px;padding:4px 11px;font-size:.78rem;letter-spacing:.04em}
+nav{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}nav .wrap{display:flex;gap:7px;overflow:auto;padding-top:9px;padding-bottom:9px}nav a{white-space:nowrap;text-decoration:none;color:#33415d;font-size:.86rem;padding:7px 10px;border-radius:8px}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{padding:26px 0 60px}.intro,.section,.card,.quiz{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.intro{padding:20px 22px;margin-bottom:20px}.intro strong{color:var(--blue)}.section{padding:22px;margin:20px 0;scroll-margin-top:70px}.section h2{font-size:1.45rem;margin:0 0 8px}.section h3{margin:22px 0 6px;font-size:1.08rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:14px 0}.card{padding:16px;box-shadow:none}.formula{background:#f0f4ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:12px 0;font-weight:650;overflow:auto}.good{background:var(--greenbg);border-left:4px solid var(--green);padding:12px 15px;border-radius:8px;margin:12px 0}.warn{background:var(--amberbg);border-left:4px solid #d49a20;padding:12px 15px;border-radius:8px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:13px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}th{background:#edf2fb}td.left,th.left{text-align:left}.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:8px 8px 8px 42px;margin:7px 0;background:#f7f9fd;border-radius:9px}.steps li:before{content:counter(s);position:absolute;left:10px;top:8px;background:var(--blue);color:white;border-radius:50%;width:23px;height:23px;text-align:center;line-height:23px;font-size:.8rem;font-weight:700}
+.kmap{display:grid;gap:3px;max-width:480px;margin:12px 0}.kmap .row{display:grid;grid-template-columns:54px repeat(4,1fr);gap:3px}.kmap .cell{background:#edf2fb;border:1px solid #cbd5e5;padding:10px 5px;text-align:center;border-radius:5px;font-weight:650}.kmap .head{background:#dfe8fb}.kmap .one{background:#d9f4e7;color:#12583c}.kmap .zero{background:#fff0d5;color:#744c00}.kmap .x{background:#eee6ff;color:#5c3a91}
+code{background:#edf1f7;padding:2px 5px;border-radius:5px}pre{white-space:pre-wrap;background:#101a2e;color:#e7efff;padding:14px;border-radius:10px;overflow:auto}
+details{border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:10px 0;background:#fbfcff}summary{cursor:pointer;font-weight:650}
+.quiz{padding:20px;margin:20px 0}.q{padding:14px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q label{display:block;margin:6px 0;cursor:pointer}.quiz button{border:0;border-radius:8px;padding:10px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer;margin:10px 7px 0 0}.quiz button.secondary{background:#e8edf6;color:#25324a}.result{font-weight:700;margin-top:12px}.answer{display:none;margin-top:7px;color:var(--green)}footer{text-align:center;color:var(--muted);font-size:.86rem;padding:20px}
+@media(max-width:600px){.section{padding:16px}.kmap .row{grid-template-columns:42px repeat(4,1fr)}.kmap .cell{padding:8px 2px;font-size:.88rem}table{font-size:.83rem}th,td{padding:7px 5px}}
 </style>
 </head>
 <body>
-<header><div class="hero">
-<div class="eyebrow">BCA 103 · Digital Logic · Unit 2</div>
-<h1>SOP, POS,<br>Minterms &amp; Maxterms</h1>
-<p>Learn the two standard ways to write Boolean functions, how minterms and maxterms work, and how to convert truth tables into canonical expressions.</p>
-<p class="unit">Study batch 02 · Foundations before K-map simplification</p>
+<header><div class="wrap">
+<span class="tag">BCA 103 · DIGITAL LOGIC · UNIT 2</span>
+<h1>Karnaugh Maps (K-Maps)</h1>
+<p>A detailed, worked-example guide to simplifying Boolean functions. Learn how to place minterms, form valid groups, derive minimal SOP and POS expressions, use don't-care terms, and approach five-variable maps.</p>
 </div></header>
-<nav><div class="links">
-<a href="#start">Start here</a><a href="#sop">SOP</a><a href="#pos">POS</a><a href="#minterms">Minterms</a><a href="#maxterms">Maxterms</a><a href="#canonical">Canonical forms</a><a href="#conversion">Conversions</a><a href="#practice">Practice</a><a href="#revision">Revision</a>
+<nav><div class="wrap">
+<a href="#start">Start here</a><a href="#idea">Why K-maps</a><a href="#rules">Rules</a><a href="#two">2 variables</a><a href="#three">3 variables</a><a href="#four">4 variables</a><a href="#pos">POS method</a><a href="#dontcare">Don't-cares</a><a href="#five">5 variables</a><a href="#mistakes">Mistakes</a><a href="#practice">Practice</a><a href="#revision">Revision</a>
 </div></nav>
-<main class="layout">
-<div class="intro" id="start"><strong>What this batch covers:</strong> SOP, POS and canonical forms; analysing SOP/POS expressions; and determining minterms and maxterms from a truth table or expression.<br><br><strong>Notation:</strong> <code>+</code> means OR, multiplication or adjacency means AND, and <code>′</code> means NOT. Variable order matters when assigning indices: A is the most significant bit, followed by B, then C.</div>
-
-<section id="sop"><h2>1. SOP — Sum of Products</h2>
-<p>SOP means ORing together two or more AND/product terms. Each product term is made by ANDing literals; the product terms are then ORed together.</p>
-<div class="formula">F = AB + A′C + BC</div>
-<div class="grid"><div class="tile"><span class="pill">Product term 1</span><b>AB</b>A AND B</div><div class="tile"><span class="pill">Product term 2</span><b>A′C</b>NOT A AND C</div><div class="tile"><span class="pill">Sum of products</span><b>AB + A′C</b>OR the product terms together</div></div>
-<h3>How to recognise SOP</h3><ul><li>Terms are products (AND terms).</li><li>Those product terms are connected by OR (<code>+</code>).</li><li>Example: <code>AB + CD + A′C</code>.</li></ul>
-<div class="callout"><b>Memory trick:</b> SOP = AND first, OR after. Build product terms, then OR them together.</div>
+<main class="wrap">
+<section class="intro" id="start">
+<strong>Where this fits in your syllabus:</strong> Unit 2 includes K-map simplification and analysis of SOP/POS expressions. The BCA 103 study checklist specifies 2-, 3-, 4- and 5-variable K-maps, including don't-care conditions. This guide teaches the method step by step; worked examples are supporting explanations.
+<p class="muted">Prerequisite: you should know truth tables, minterms, maxterms, Σm notation and ΠM notation. Keep those ideas in mind: a K-map is simply a visual way to group the 1s or 0s in a truth table.</p>
 </section>
 
-<section id="pos"><h2>2. POS — Product of Sums</h2>
-<p>POS means ANDing together two or more OR/sum terms. Each sum term is made by ORing literals; the sum terms are then ANDed together.</p>
-<div class="formula">F = (A+B)(A′+C)(B+C′)</div>
-<div class="grid"><div class="tile"><span class="pill">Sum term 1</span><b>(A+B)</b>A OR B</div><div class="tile"><span class="pill">Sum term 2</span><b>(A′+C)</b>NOT A OR C</div><div class="tile"><span class="pill">Product of sums</span><b>(A+B)(C+D)</b>AND the sum terms together</div></div>
-<h3>How to recognise POS</h3><ul><li>Terms are sums (OR terms), usually shown in brackets.</li><li>Those sum terms are connected by AND (multiplication).</li><li>Example: <code>(A+B)(C+D′)(A′+C)</code>.</li></ul>
-<div class="callout"><b>Memory trick:</b> POS = OR first, AND after. Build sum terms, then AND them together.</div>
+<section class="section" id="idea">
+<h2>1. What is a Karnaugh Map?</h2>
+<p>A <b>Karnaugh map</b> is a visual arrangement of a truth table. Each cell represents exactly one input combination (one minterm index). Instead of applying Boolean laws repeatedly, we group neighbouring cells to eliminate variables.</p>
+<div class="grid">
+<div class="card"><b>For SOP simplification</b><p>Place <b>1</b> in the cells listed by Σm. Group the 1s. Each group produces a product term (AND term), and OR the terms together.</p></div>
+<div class="card"><b>For POS simplification</b><p>Place <b>0</b> in the cells listed by ΠM. Group the 0s. Each group produces a sum term (OR term), and AND the terms together.</p></div>
+</div>
+<div class="formula">Bigger valid group → more changing variables disappear → simpler expression.</div>
+<h3>Why the cell order looks unusual</h3>
+<p>K-map labels use <b>Gray-code order</b>, not ordinary binary counting. Consecutive labels differ in exactly one bit.</p>
+<table><tr><th>Position</th><th>Binary label</th><th>Decimal</th></tr><tr><td>1</td><td>00</td><td>0</td></tr><tr><td>2</td><td>01</td><td>1</td></tr><tr><td>3</td><td>11</td><td>3</td></tr><tr><td>4</td><td>10</td><td>2</td></tr></table>
+<div class="warn"><b>Do not write 00, 01, 10, 11.</b> That is normal binary order. K-map order is 00, 01, 11, 10 so that every adjacent cell differs by one variable only.</div>
 </section>
 
-<section><h2>3. SOP vs POS at a glance</h2><div class="scroll"><table><thead><tr><th>Feature</th><th>SOP</th><th>POS</th></tr></thead><tbody>
-<tr><td>Full name</td><td>Sum of Products</td><td>Product of Sums</td></tr><tr><td>Inside each term</td><td>AND / product</td><td>OR / sum</td></tr><tr><td>Between terms</td><td>OR (+)</td><td>AND (·)</td></tr><tr><td>Typical appearance</td><td>AB + A′C</td><td>(A+B)(A′+C)</td></tr><tr><td>Canonical rows</td><td>Rows where F=1</td><td>Rows where F=0</td></tr>
-</tbody></table></div><div class="callout warn"><b>Don't mix these up:</b> “Sum” in SOP refers to ORing product terms. “Product” in POS refers to ANDing sum terms. It does not mean ordinary arithmetic.</div></section>
-
-<section id="minterms"><h2>4. Minterms</h2><p>A <b>minterm</b> is an AND/product term containing every variable exactly once, either complemented or uncomplemented. For n variables, a minterm corresponds to exactly one truth-table row where its value is 1.</p>
-<h3>How to write a minterm from a binary row</h3><ul><li>Bit 0 → write the variable complemented (′).</li><li>Bit 1 → write the variable uncomplemented.</li><li>AND all the literals together.</li></ul>
-<div class="scroll"><table><thead><tr><th>Decimal index</th><th>ABC</th><th>Minterm</th></tr></thead><tbody>
-<tr><td>0</td><td>000</td><td>A′B′C′</td></tr><tr><td>1</td><td>001</td><td>A′B′C</td></tr><tr><td>2</td><td>010</td><td>A′BC′</td></tr><tr><td>3</td><td>011</td><td>A′BC</td></tr><tr><td>4</td><td>100</td><td>AB′C′</td></tr><tr><td>5</td><td>101</td><td>AB′C</td></tr><tr><td>6</td><td>110</td><td>ABC′</td></tr><tr><td>7</td><td>111</td><td>ABC</td></tr>
-</tbody></table></div>
-<div class="callout"><b>Example:</b> Row 101 means A=1, B=0, C=1. Therefore the minterm is <b>AB′C</b>. Its index is binary 101 = decimal 5, so it is called m5.</div>
-<h3>Minterm notation</h3><div class="formula">F(A,B,C) = Σm(1,3,5,7)<small>Read: OR together minterms 1, 3, 5 and 7.</small>F = A′B′C + A′BC + AB′C + ABC</div>
-<p>The symbol Σ (sigma) means sum/OR. Lowercase <code>m</code> identifies minterms. The listed indices are the truth-table rows where F=1.</p>
+<section class="section" id="rules">
+<h2>2. The grouping rules — understand these first</h2>
+<ol class="steps">
+<li><b>Group sizes must be powers of two:</b> 1, 2, 4, 8, 16 cells. Never group 3, 5 or 6 cells.</li>
+<li><b>Groups must be rectangular:</b> pairs, 2×2 squares, full rows/columns, or larger rectangles.</li>
+<li><b>Use adjacency:</b> cells are adjacent horizontally or vertically, not diagonally.</li>
+<li><b>Edges wrap around:</b> the left and right edges are adjacent; the top and bottom edges are adjacent. Corners can be adjacent through wrap-around.</li>
+<li><b>Make groups as large as possible:</b> a group of 4 removes more variables than a pair.</li>
+<li><b>Cover every required 1 (SOP) or 0 (POS):</b> every target cell must be included at least once.</li>
+<li><b>Overlap is allowed:</b> one cell may belong to more than one group if that helps make larger groups.</li>
+<li><b>Use the fewest useful groups:</b> after making the largest groups, cover any remaining target cells.</li>
+</ol>
+<div class="good"><b>How many variables disappear?</b> A group of 2 eliminates 1 variable; a group of 4 eliminates 2; a group of 8 eliminates 3; a group of 16 eliminates 4. Keep only the variables that stay constant throughout that group.</div>
+<h3>How to read a group for SOP</h3>
+<p>For a group of 1s: a variable that stays 1 appears uncomplemented; a variable that stays 0 appears complemented; a variable that changes is removed.</p>
+<table><tr><th>Variable in group</th><th>SOP term</th></tr><tr><td>Always 1</td><td>A</td></tr><tr><td>Always 0</td><td>A′</td></tr><tr><td>Changes 0 ↔ 1</td><td>Eliminate A</td></tr></table>
+<h3>How to read a group for POS</h3>
+<p>For a group of 0s: a variable that stays 0 appears uncomplemented in the sum term; a variable that stays 1 appears complemented; a changing variable is removed.</p>
+<table><tr><th>Variable in zero group</th><th>POS sum term</th></tr><tr><td>Always 0</td><td>(A + ...)</td></tr><tr><td>Always 1</td><td>(A′ + ...)</td></tr><tr><td>Changes 0 ↔ 1</td><td>Eliminate A</td></tr></table>
 </section>
 
-<section id="maxterms"><h2>5. Maxterms</h2><p>A <b>maxterm</b> is an OR/sum term containing every variable exactly once, either complemented or uncomplemented. For n variables, a maxterm corresponds to exactly one truth-table row where its value is 0.</p>
-<h3>How to write a maxterm from a binary row</h3><ul><li>Bit 0 → write the variable uncomplemented.</li><li>Bit 1 → write the variable complemented (′).</li><li>OR all the literals together inside brackets.</li></ul>
-<div class="scroll"><table><thead><tr><th>Decimal index</th><th>ABC</th><th>Maxterm</th></tr></thead><tbody>
-<tr><td>0</td><td>000</td><td>(A+B+C)</td></tr><tr><td>1</td><td>001</td><td>(A+B+C′)</td></tr><tr><td>2</td><td>010</td><td>(A+B′+C)</td></tr><tr><td>3</td><td>011</td><td>(A+B′+C′)</td></tr><tr><td>4</td><td>100</td><td>(A′+B+C)</td></tr><tr><td>5</td><td>101</td><td>(A′+B+C′)</td></tr><tr><td>6</td><td>110</td><td>(A′+B′+C)</td></tr><tr><td>7</td><td>111</td><td>(A′+B′+C′)</td></tr>
-</tbody></table></div>
-<div class="callout"><b>Example:</b> Row 101 means A=1, B=0, C=1. For a maxterm, reverse the minterm writing rule: <b>(A′+B+C′)</b>. This is M5. It evaluates to 0 for exactly row 101.</div>
-<h3>Maxterm notation</h3><div class="formula">F(A,B,C) = ΠM(0,2,4,6)<small>Read: AND together maxterms 0, 2, 4 and 6.</small>F = M0 · M2 · M4 · M6</div>
-<p>The symbol Π (capital pi) means product/AND. Capital <code>M</code> identifies maxterms. The listed indices are the truth-table rows where F=0.</p>
+<section class="section" id="two">
+<h2>3. Two-variable K-map</h2>
+<p>For two variables A and B, there are 2² = 4 cells. The row/column labels are 0 and 1.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\B</div><div class="cell head">B=0</div><div class="cell head">B=1</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell">m₀</div><div class="cell">m₁</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">m₂</div><div class="cell">m₃</div></div>
+</div>
+<h3>Worked example 1 — simplify F(A,B) = Σm(1,3)</h3>
+<p>Step 1: Convert indices to binary. m₁ = 01 and m₃ = 11. Put 1 in those cells.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\B</div><div class="cell head">B=0</div><div class="cell head">B=1</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell">0</div><div class="cell one">1 · m₁</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">0</div><div class="cell one">1 · m₃</div></div>
+</div>
+<p>Step 2: Group the two 1s in the B=1 column. A changes from 0 to 1, so A disappears. B stays 1.</p>
+<div class="formula">F = B</div>
+<p><b>Check the logic:</b> rows 01 and 11 are exactly the rows where B=1. So F=B is correct.</p>
+<h3>Worked example 2 — simplify F(A,B) = Σm(0,1,2,3)</h3>
+<p>All four cells are 1. Make one group of four. Both A and B change, so both disappear.</p>
+<div class="formula">F = 1</div>
 </section>
 
-<section id="canonical"><h2>6. Canonical SOP and canonical POS</h2><p><b>Canonical</b> means every term contains every variable in the function exactly once. A canonical expression is also called a standard form.</p>
-<div class="grid"><div class="tile"><span class="pill">Canonical SOP</span><div class="formula">F = Σm(indices where F=1)</div>OR together the minterms for every truth-table row where the output is 1. Every product term contains all variables.</div><div class="tile"><span class="pill">Canonical POS</span><div class="formula">F = ΠM(indices where F=0)</div>AND together the maxterms for every truth-table row where the output is 0. Every sum term contains all variables.</div></div>
-<h3>Worked truth table</h3><p>Consider this function. Use A as the most significant bit, then B, then C.</p>
-<div class="scroll"><table><thead><tr><th>Index</th><th>A</th><th>B</th><th>C</th><th>F</th><th>Choose for</th></tr></thead><tbody>
-<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Maxterm M0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>Minterm m1</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>Minterm m2</td></tr><tr><td>3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>Maxterm M3</td></tr><tr><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td><td>Maxterm M4</td></tr><tr><td>5</td><td>1</td><td>0</td><td>1</td><td>1</td><td>Minterm m5</td></tr><tr><td>6</td><td>1</td><td>1</td><td>0</td><td>0</td><td>Maxterm M6</td></tr><tr><td>7</td><td>1</td><td>1</td><td>1</td><td>1</td><td>Minterm m7</td></tr>
-</tbody></table></div>
-<h3>Canonical SOP — use the rows where F=1</h3><p>Output 1 occurs at indices 1, 2, 5 and 7.</p><div class="formula">F = Σm(1,2,5,7)<br>= A′B′C + A′BC′ + AB′C + ABC</div>
-<h3>Canonical POS — use the rows where F=0</h3><p>Output 0 occurs at indices 0, 3, 4 and 6.</p><div class="formula">F = ΠM(0,3,4,6)<br>= (A+B+C)(A+B′+C′)(A′+B+C)(A′+B′+C)</div>
-<div class="callout"><b>Key rule:</b> For the same truth table, canonical SOP uses every 1-row; canonical POS uses every 0-row. They represent exactly the same function.</div>
+<section class="section" id="three">
+<h2>4. Three-variable K-map</h2>
+<p>For A, B, C there are 8 cells. Use A for the rows and BC for the columns. The columns must follow Gray order: 00, 01, 11, 10.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\BC</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell">m₀</div><div class="cell">m₁</div><div class="cell">m₃</div><div class="cell">m₂</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">m₄</div><div class="cell">m₅</div><div class="cell">m₇</div><div class="cell">m₆</div></div>
+</div>
+<h3>Worked example 3 — F(A,B,C) = Σm(1,3,5,7)</h3>
+<p>Convert each index to 3-bit binary:</p>
+<table><tr><th>Minterm</th><th>Binary ABC</th></tr><tr><td>m₁</td><td>001</td></tr><tr><td>m₃</td><td>011</td></tr><tr><td>m₅</td><td>101</td></tr><tr><td>m₇</td><td>111</td></tr></table>
+<p>Place the 1s. These occupy the entire C=1 half of the map (columns 01 and 11, both rows).</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\BC</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div><div class="cell">0</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div><div class="cell">0</div></div>
+</div>
+<p>Make one group of four. A changes, B changes, and C stays 1.</p><div class="formula">F = C</div>
+<h3>Worked example 4 — F(A,B,C) = Σm(0,2,5,7)</h3>
+<p>Binary forms: m₀=000, m₂=010, m₅=101, m₇=111.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\BC</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell one">1 m₀</div><div class="cell">0</div><div class="cell">0</div><div class="cell one">1 m₂</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">0</div><div class="cell one">1 m₅</div><div class="cell one">1 m₇</div><div class="cell">0</div></div>
+</div>
+<p>Group m₀ with m₂ using the left/right wrap-around edge. In that pair A=0 and C=0 stay fixed; B changes. Term: A′C′.</p>
+<p>Group m₅ with m₇. Here A=1 and C=1 stay fixed; B changes. Term: AC.</p>
+<div class="formula">F = A′C′ + AC</div>
+<div class="good">This is XNOR: F=1 when A and C are equal. B does not affect the result and disappears.</div>
 </section>
 
-<section id="conversion"><h2>7. Converting between forms</h2>
-<h3>A. From a truth table to canonical SOP</h3><ol class="steps"><li>Find all rows where F=1.</li><li>Convert each row's binary input into its minterm.</li><li>OR the minterms together.</li></ol>
-<h3>B. From a truth table to canonical POS</h3><ol class="steps"><li>Find all rows where F=0.</li><li>Convert each row's binary input into its maxterm.</li><li>AND the maxterms together.</li></ol>
-<h3>C. From canonical SOP notation to canonical POS notation</h3><p>For a function with n variables, list all indices from 0 to 2<sup>n</sup>−1. The indices not present in the minterm list are the zero-output rows, so they become maxterm indices.</p>
-<div class="formula">F(A,B,C)=Σm(1,2,5,7)<br>All indices: 0,1,2,3,4,5,6,7<br>Missing indices: 0,3,4,6<br>F(A,B,C)=ΠM(0,3,4,6)</div>
-<h3>D. Expanding a non-canonical SOP term</h3><p>If a product term is missing a variable, multiply it by <code>(X+X′)=1</code> to introduce that variable.</p><div class="formula">AB = AB(C+C′) = ABC + ABC′</div>
-<p>Likewise, for a missing variable in a POS sum term, use <code>X·X′=0</code> and the identity <code>(S+X)(S+X′)=S</code>.</p><div class="formula">(A+B) = (A+B+C)(A+B+C′)</div>
-<div class="callout warn"><b>Watch out:</b> A normal SOP/POS expression is not automatically canonical. Check whether every term contains every variable exactly once.</div>
+<section class="section" id="four">
+<h2>5. Four-variable K-map</h2>
+<p>For A, B, C, D there are 16 cells. Use AB for rows and CD for columns. Both axes use Gray order 00, 01, 11, 10.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">AB\\CD</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">00</div><div class="cell">m₀</div><div class="cell">m₁</div><div class="cell">m₃</div><div class="cell">m₂</div></div>
+<div class="row"><div class="cell head">01</div><div class="cell">m₄</div><div class="cell">m₅</div><div class="cell">m₇</div><div class="cell">m₆</div></div>
+<div class="row"><div class="cell head">11</div><div class="cell">m₁₂</div><div class="cell">m₁₃</div><div class="cell">m₁₅</div><div class="cell">m₁₄</div></div>
+<div class="row"><div class="cell head">10</div><div class="cell">m₈</div><div class="cell">m₉</div><div class="cell">m₁₁</div><div class="cell">m₁₀</div></div>
+</div>
+<h3>Worked example 5 — a four-variable function with two groups</h3>
+<p>Simplify <b>F(A,B,C,D) = Σm(0,2,8,10,5,7,13,15)</b>.</p>
+<p>First locate the minterms. Notice the first four indices are 0, 2, 8, 10; the other four are 5, 7, 13, 15.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">AB\\CD</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">00</div><div class="cell one">1</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div></div>
+<div class="row"><div class="cell head">01</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div><div class="cell">0</div></div>
+<div class="row"><div class="cell head">11</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div><div class="cell">0</div></div>
+<div class="row"><div class="cell head">10</div><div class="cell one">1</div><div class="cell">0</div><div class="cell one">1</div><div class="cell one">1</div></div>
+</div>
+<p><b>Group 1:</b> m₀, m₂, m₈, m₁₀ form a wrap-around 2×2 group using rows AB=00 and 10 and columns CD=00 and 10. A changes, C changes; B=0 and D=0 stay fixed. Term = B′D′.</p>
+<p><b>Group 2:</b> m₅, m₇, m₁₃, m₁₅ form a 2×2 group using rows AB=01 and 11 and columns CD=01 and 11. A changes, C changes; B=1 and D=1 stay fixed. Term = BD.</p>
+<div class="formula">F = B′D′ + BD</div>
+<p>Again, this is an XNOR relationship: F=1 when B and D are equal. A and C disappear.</p>
+<h3>Worked example 6 — group of eight</h3>
+<p>Suppose <b>F(A,B,C,D)=Σm(0,1,2,3,8,9,10,11)</b>. These eight cells fill the rows AB=00 and AB=10, across all four columns.</p>
+<p>Across the group, A changes and C,D change. B stays 0. Only B′ remains.</p><div class="formula">F = B′</div>
+<div class="warn">When a group crosses an edge, it is still a valid rectangle because opposite edges of a K-map are adjacent. Do not reject a group just because it looks split on the page.</div>
 </section>
 
-<section id="practice"><h2>8. Check your understanding</h2><p class="muted">Choose an answer, then check it. These questions test recognition, indexing and conversion.</p>
-<form id="quiz">
-<div class="quiz-q"><p>1. Which expression is in SOP form?</p><div class="options">
-<label><input type="radio" name="q1" value="a">(A+B)(C+D)</label><label><input type="radio" name="q1" value="b">AB + CD + A′C</label><label><input type="radio" name="q1" value="c">(A+B)(C+D)AB</label></div><div class="feedback" id="f1"></div></div>
-<div class="quiz-q"><p>2. Which truth-table rows are used to form canonical SOP?</p><div class="options">
-<label><input type="radio" name="q2" value="a">Rows where F=0</label><label><input type="radio" name="q2" value="b">Rows where F=1</label><label><input type="radio" name="q2" value="c">Every row regardless of F</label><label><input type="radio" name="q2" value="d">Only the first row</label></div><div class="feedback" id="f2"></div></div>
-<div class="quiz-q"><p>3. For input ABC = 010, what is the minterm?</p><div class="options">
-<label><input type="radio" name="q3" value="a">A′BC′</label><label><input type="radio" name="q3" value="b">A+B′+C</label><label><input type="radio" name="q3" value="c">AB′C</label><label><input type="radio" name="q3" value="d">A′+B+C′</label></div><div class="feedback" id="f3"></div></div>
-<div class="quiz-q"><p>4. For input ABC = 101, what is the maxterm?</p><div class="options">
-<label><input type="radio" name="q4" value="a">AB′C</label><label><input type="radio" name="q4" value="b">A′BC′</label><label><input type="radio" name="q4" value="c">(A′+B+C′)</label><label><input type="radio" name="q4" value="d">(A′+B+C)</label></div><div class="feedback" id="f4"></div></div>
-<div class="quiz-q"><p>5. What does F(A,B,C)=ΠM(0,2,4) tell you?</p><div class="options">
-<label><input type="radio" name="q5" value="a">OR minterms 0,2,4</label><label><input type="radio" name="q5" value="b">AND maxterms 0,2,4</label><label><input type="radio" name="q5" value="c">F=1 at 0,2,4</label><label><input type="radio" name="q5" value="d">There are four variables</label></div><div class="feedback" id="f5"></div></div>
-<div class="quiz-q"><p>6. If F=Σm(1,2,5,7) for three variables, which indices form its canonical POS?</p><div class="options">
-<label><input type="radio" name="q6" value="a">ΠM(1,2,5,7)</label><label><input type="radio" name="q6" value="b">ΠM(0,3,4,6)</label><label><input type="radio" name="q6" value="c">Σm(0,3,4,6)</label><label><input type="radio" name="q6" value="d">ΠM(0,1,2,3)</label></div><div class="feedback" id="f6"></div></div>
-<div class="quiz-q"><p>7. What makes an SOP expression canonical?</p><div class="options">
-<label><input type="radio" name="q7" value="a">It has exactly two terms</label><label><input type="radio" name="q7" value="b">Every product term contains every variable exactly once</label><label><input type="radio" name="q7" value="c">It contains no complemented variables</label><label><input type="radio" name="q7" value="d">It has only one variable</label></div><div class="feedback" id="f7"></div></div>
-<button type="button" onclick="checkQuiz()">Check answers</button><button type="reset" class="secondary" onclick="resetQuiz()">Reset</button><span class="result" id="score"></span>
-</form>
+<section class="section" id="pos">
+<h2>6. POS simplification — group the 0s</h2>
+<p>Until now we grouped 1s to get SOP. For POS, group the <b>0s</b> instead. The final expression is a product (AND) of sum terms.</p>
+<div class="formula">SOP: group 1s → product terms → OR them.<br>POS: group 0s → sum terms → AND them.</div>
+<h3>POS sign rule (important)</h3>
+<table><tr><th>Value that stays fixed in a zero group</th><th>Literal in the sum term</th></tr><tr><td>Variable stays 0</td><td>Uncomplemented: A</td></tr><tr><td>Variable stays 1</td><td>Complemented: A′</td></tr><tr><td>Variable changes</td><td>Remove it</td></tr></table>
+<h3>Worked example 7 — F(A,B,C)=ΠM(0,1,4,5)</h3>
+<p>ΠM(0,1,4,5) means F=0 at indices 0, 1, 4 and 5. Put 0 in those four cells. The remaining cells are 1.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\BC</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell zero">0 m₀</div><div class="cell zero">0 m₁</div><div class="cell">1</div><div class="cell">1</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell zero">0 m₄</div><div class="cell zero">0 m₅</div><div class="cell">1</div><div class="cell">1</div></div>
+</div>
+<p>Make one group of four zeros. In all four cells, C=0 stays fixed; A and B change. For a POS zero-group, fixed 0 gives literal C.</p>
+<div class="formula">F = (C)</div>
+<p>So the simplified function is simply <b>F=C</b>. Check: when C=0, indices 0,1,4,5 are zero; when C=1, output is one.</p>
+<h3>Worked example 8 — one pair of zeros</h3>
+<p>For a 3-variable map, group zeros at m₂=010 and m₆=110. Across the pair, A changes; B=1 and C=0 remain fixed. The POS term is (B′ + C).</p>
+<div class="formula">F = (B′ + C)</div>
+<p>Why? Fixed B=1 becomes B′; fixed C=0 becomes C. The changing A is eliminated.</p>
 </section>
 
-<section id="revision"><h2>9. Final revision sheet</h2><div class="scroll"><table><thead><tr><th>Concept</th><th>Remember</th></tr></thead><tbody>
-<tr><td>SOP</td><td>Product terms joined by OR</td></tr><tr><td>POS</td><td>Sum terms joined by AND</td></tr><tr><td>Minterm</td><td>AND of all variables; equals 1 on one row</td></tr><tr><td>Maxterm</td><td>OR of all variables; equals 0 on one row</td></tr><tr><td>Canonical SOP</td><td>Σm(indices where F=1)</td></tr><tr><td>Canonical POS</td><td>ΠM(indices where F=0)</td></tr><tr><td>Minterm bit rule</td><td>0 → complemented; 1 → uncomplemented</td></tr><tr><td>Maxterm bit rule</td><td>0 → uncomplemented; 1 → complemented</td></tr>
-</tbody></table></div>
-<div class="callout"><b>Ready to move on when you can:</b> identify SOP and POS; generate minterms and maxterms from binary rows; convert a truth table into canonical SOP and POS; and find the complementary index list without mixing up Σm and ΠM.</div>
+<section class="section" id="dontcare">
+<h2>7. Don't-care conditions (X)</h2>
+<p>A don't-care input combination is one for which the output is not specified or does not matter for the intended application. It is marked <b>X</b>.</p>
+<ul><li>You may treat X as 1 if doing so creates a larger SOP group.</li><li>You may treat X as 0 if doing so creates a larger POS zero-group.</li><li>You may ignore X completely if it does not help.</li><li>You must still cover every required 1 for SOP or every required 0 for POS.</li><li>Never create a group that contains only X cells; a group must help cover at least one required cell.</li></ul>
+<h3>Worked example 9 — use X to make a pair</h3>
+<p>Suppose <b>F(A,B,C)=Σm(1,3)+d(5)</b>. Required 1s are m₁ and m₃; m₅ is a don't-care.</p>
+<div class="kmap">
+<div class="row"><div class="cell head">A\\BC</div><div class="cell head">00</div><div class="cell head">01</div><div class="cell head">11</div><div class="cell head">10</div></div>
+<div class="row"><div class="cell head">A=0</div><div class="cell">0</div><div class="cell one">1 m₁</div><div class="cell one">1 m₃</div><div class="cell">0</div></div>
+<div class="row"><div class="cell head">A=1</div><div class="cell">0</div><div class="cell x">X m₅</div><div class="cell">0</div><div class="cell">0</div></div>
+</div>
+<p>Group m₁ and m₃. A=0 and C=1 stay fixed; B changes. The X is not needed.</p>
+<div class="formula">F = A′C</div>
+<p>Now consider <b>F=Σm(1,5)+d(3)</b>. m₁ and m₅ are vertically adjacent in column BC=01. Group them: B=0 and C=1 stay fixed, while A changes.</p>
+<div class="formula">F = B′C</div>
+<p>The X is optional; use it only when it makes the expression simpler.</p>
 </section>
+
+<section class="section" id="five">
+<h2>8. Five-variable K-map — the basic approach</h2>
+<p>A five-variable function has 32 combinations. A common teaching layout uses <b>two 4-variable maps</b>: one map for E=0 and another for E=1. Each map has the same 4×4 Gray-code arrangement for A,B,C,D.</p>
+<div class="grid">
+<div class="card"><b>Map 1</b><p>E = 0</p><p>Contains minterms 0–15.</p></div>
+<div class="card"><b>Map 2</b><p>E = 1</p><p>Contains minterms 16–31.</p></div>
+</div>
+<p>Corresponding cells in the two maps are adjacent because they differ only in E. Therefore, a group may extend across both maps.</p>
+<h3>Worked example 10 — a five-variable function that collapses</h3>
+<p>Let <b>F(A,B,C,D,E)=Σm(0,1,2,3,16,17,18,19)</b>.</p>
+<p>Convert the indices to five-bit form. The first four minterms have A=0 and the second four have A=1, while B=0, C=0 and D varies over all combinations? More directly, the two blocks represent the same four positions in E=0 and E=1 maps. Pair corresponding cells across the maps, then combine the four positions within each map.</p>
+<p>All eight minterms share B=0 and C=0; A and E vary, and D varies. Thus B′ and C′ remain.</p>
+<div class="formula">F = B′C′</div>
+<div class="warn"><b>Important:</b> five-variable grouping needs careful index-to-bit checking. For any question, write each minterm as a five-bit ABCDE value first, then identify which variables remain constant across the proposed group. Do not rely on visual intuition alone.</div>
+<p>The syllabus names minimisation using K-maps up to five variables. This section introduces the two-map structure; practise full five-variable grouping with your instructor's preferred layout.</p>
+</section>
+
+<section class="section" id="mistakes">
+<h2>9. Common mistakes and how to avoid them</h2>
+<table><tr><th class="left">Mistake</th><th class="left">Correct approach</th></tr>
+<tr><td class="left">Using binary order 00,01,10,11</td><td class="left">Use Gray order 00,01,11,10.</td></tr>
+<tr><td class="left">Grouping diagonal cells</td><td class="left">Only horizontal/vertical adjacency, including wrap-around.</td></tr>
+<tr><td class="left">Making a group of 3</td><td class="left">Only 1,2,4,8,16 cells.</td></tr>
+<tr><td class="left">Leaving a required 1 uncovered</td><td class="left">Every 1 must be covered for SOP.</td></tr>
+<tr><td class="left">Forgetting overlap is allowed</td><td class="left">Overlap when it creates larger or fewer groups.</td></tr>
+<tr><td class="left">Keeping a variable that changes</td><td class="left">Eliminate every variable that changes within the group.</td></tr>
+<tr><td class="left">Using SOP sign rules for POS</td><td class="left">For POS, group zeros: fixed 0 → uncomplemented; fixed 1 → complemented.</td></tr>
+<tr><td class="left">Treating every X as a required 1</td><td class="left">X is optional; use it only when useful.</td></tr></table>
+</section>
+
+<section class="quiz" id="practice">
+<h2>10. Check your understanding</h2>
+<p class="muted">Choose your answers, then press Check. These questions test the method, not memorisation alone.</p>
+<div class="q" data-answer="b"><b>1. What order is used for the two-bit K-map labels?</b><label><input type="radio" name="q1" value="a"> 00, 01, 10, 11</label><label><input type="radio" name="q1" value="b"> 00, 01, 11, 10</label><label><input type="radio" name="q1" value="c"> 00, 10, 01, 11</label><div class="answer">Correct: Gray-code order is 00, 01, 11, 10.</div></div>
+<div class="q" data-answer="c"><b>2. Which group sizes are valid?</b><label><input type="radio" name="q2" value="a"> 2, 3, 4, 6</label><label><input type="radio" name="q2" value="b"> 1, 3, 5, 7</label><label><input type="radio" name="q2" value="c"> 1, 2, 4, 8, 16</label><div class="answer">Correct: groups must contain powers of two.</div></div>
+<div class="q" data-answer="a"><b>3. In SOP simplification, which cells do you group?</b><label><input type="radio" name="q3" value="a"> 1s</label><label><input type="radio" name="q3" value="b"> 0s</label><label><input type="radio" name="q3" value="c"> Only Xs</label><div class="answer">Correct: SOP groups 1s; POS groups 0s.</div></div>
+<div class="q" data-answer="b"><b>4. In a group of 4, how many variables are eliminated?</b><label><input type="radio" name="q4" value="a"> 1</label><label><input type="radio" name="q4" value="b"> 2</label><label><input type="radio" name="q4" value="c"> 4</label><div class="answer">Correct: a group of four eliminates two changing variables.</div></div>
+<div class="q" data-answer="c"><b>5. In a SOP group, a variable that stays 0 becomes:</b><label><input type="radio" name="q5" value="a"> A</label><label><input type="radio" name="q5" value="b"> Removed</label><label><input type="radio" name="q5" value="c"> A′</label><div class="answer">Correct: fixed 0 becomes complemented in a SOP product term.</div></div>
+<div class="q" data-answer="a"><b>6. In POS simplification, you normally group:</b><label><input type="radio" name="q6" value="a"> 0s</label><label><input type="radio" name="q6" value="b"> 1s</label><label><input type="radio" name="q6" value="c"> Every cell</label><div class="answer">Correct: POS groups zero cells and creates sum terms.</div></div>
+<div class="q" data-answer="b"><b>7. What is the status of a don't-care X?</b><label><input type="radio" name="q7" value="a"> It must always be grouped as 1</label><label><input type="radio" name="q7" value="b"> It may be used or ignored if useful</label><label><input type="radio" name="q7" value="c"> It must always be grouped as 0</label><div class="answer">Correct: X is optional and is used only if it simplifies the result.</div></div>
+<div class="q" data-answer="c"><b>8. Are opposite edges of a K-map adjacent?</b><label><input type="radio" name="q8" value="a"> No</label><label><input type="radio" name="q8" value="b"> Only in 2-variable maps</label><label><input type="radio" name="q8" value="c"> Yes</label><div class="answer">Correct: the map wraps around at its edges.</div></div>
+<button type="button" onclick="checkQuiz()">Check answers</button><button type="button" class="secondary" onclick="resetQuiz()">Reset</button><div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section class="section" id="revision">
+<h2>11. Final revision sheet</h2>
+<table><tr><th class="left">Task</th><th class="left">Remember</th></tr>
+<tr><td class="left">SOP</td><td class="left">Put 1s from Σm; group 1s; fixed 1 → normal literal; fixed 0 → complemented literal; OR terms.</td></tr>
+<tr><td class="left">POS</td><td class="left">Put 0s from ΠM; group 0s; fixed 0 → normal literal; fixed 1 → complemented literal; AND sum terms.</td></tr>
+<tr><td class="left">Cell order</td><td class="left">Gray code: 00, 01, 11, 10.</td></tr>
+<tr><td class="left">Group sizes</td><td class="left">1, 2, 4, 8, 16 only.</td></tr>
+<tr><td class="left">Group of 2</td><td class="left">1 variable disappears.</td></tr>
+<tr><td class="left">Group of 4</td><td class="left">2 variables disappear.</td></tr>
+<tr><td class="left">Group of 8</td><td class="left">3 variables disappear.</td></tr>
+<tr><td class="left">Group of 16</td><td class="left">4 variables disappear.</td></tr>
+<tr><td class="left">Adjacency</td><td class="left">Horizontal, vertical and wrap-around; never diagonal.</td></tr>
+<tr><td class="left">Don't-care</td><td class="left">Use X only if it helps; otherwise ignore it.</td></tr>
+<tr><td class="left">Five variables</td><td class="left">Use two linked 4×4 maps for the two values of the fifth variable.</td></tr></table>
+<h3>Before moving to the next topic, you should be able to:</h3>
+<ul><li>Fill 2-, 3- and 4-variable maps from minterm/maxterm indices.</li><li>Explain why Gray-code order is used.</li><li>Find largest valid groups, including wrap-around groups.</li><li>Derive a minimal SOP expression from groups of 1s.</li><li>Derive a minimal POS expression from groups of 0s.</li><li>Use don't-care terms only when they improve simplification.</li><li>Explain the two-map structure for five variables.</li></ul>
+</section>
+<footer>BCA 103 · Digital Logic · Unit 2 — Karnaugh Maps<br>Study explanation and worked examples; aligned to the topics listed in the TU BCA 2025 curriculum.</footer>
 </main>
-<footer>BCA 103 · Digital Logic · Unit 2 study notes aligned to the TU BCA 2025 syllabus.</footer>
 <script>
-const key={q1:'b',q2:'b',q3:'a',q4:'c',q5:'b',q6:'b',q7:'b'};
-const explain={
-q1:'SOP has product (AND) terms joined by OR. AB + CD + A′C matches that pattern.',
-q2:'Canonical SOP selects every row where the output F is 1.',
-q3:'010 means A=0, B=1, C=0. For a minterm, 0 is complemented and 1 stays normal: A′BC′.',
-q4:'101 means A=1, B=0, C=1. For a maxterm, 1 is complemented and 0 stays normal: (A′+B+C′).',
-q5:'Π means AND/product, and capital M identifies maxterms.',
-q6:'The missing indices from 0 through 7 are 0, 3, 4 and 6. Those are the zero-output rows.',
-q7:'Canonical means every term contains every variable exactly once.'
-};
-function checkQuiz(){let score=0;for(const q in key){const chosen=document.querySelector(`input[name="${q}"]:checked`);const box=document.getElementById('f'+q.slice(1));if(!chosen){box.textContent='Choose an answer first.';box.className='feedback';continue;}if(chosen.value===key[q]){score++;box.textContent='Correct. '+explain[q];box.className='feedback correct';}else{box.textContent='Not quite. '+explain[q];box.className='feedback incorrect';}}document.getElementById('score').textContent=`Score: ${score}/7`;}
-function resetQuiz(){setTimeout(()=>{document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.getElementById('score').textContent='';},0);}
+function checkQuiz(){let qs=[...document.querySelectorAll('.q')],score=0;qs.forEach(q=>{let chosen=q.querySelector('input:checked');let ok=chosen&&chosen.value===q.dataset.answer;if(ok)score++;q.querySelector('.answer').style.display='block';q.querySelector('.answer').style.color=ok?'#147a53':'#a12d35';});document.getElementById('result').textContent=`You scored ${score} out of ${qs.length}. Review the explanations below each question.`;}
+function resetQuiz(){document.querySelectorAll('.q input').forEach(x=>x.checked=false);document.querySelectorAll('.answer').forEach(x=>x.style.display='none');document.getElementById('result').textContent='';}
 </script>
 </body></html>
