@@ -1,1 +1,127 @@
-all about digital logic
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="BCA 103 Digital Logic — course hub, unit notes, study resources and laboratory roadmap.">
+<title>BCA 103 · Digital Logic Hub</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--surface:#fff;--surface2:#f0f3f6;--text:#202733;--muted:#687384;--line:#e3e8ee;--accent:#315d83;--soft:#eaf1f7;--shadow:0 8px 30px rgba(25,42,62,.055)}
+[data-theme=dark]{color-scheme:dark;--bg:#11161d;--surface:#171f29;--surface2:#202a36;--text:#e8edf3;--muted:#a1adbb;--line:#2b3745;--accent:#9fc5e5;--soft:#233649;--shadow:0 8px 30px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:none}
+button{font:inherit}.shell{max-width:1160px;margin:auto;padding:0 34px}
+.top{height:66px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.top-inner{height:100%;display:flex;align-items:center;justify-content:space-between}.identity{display:flex;align-items:center;gap:11px}.mark{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:-.04em}.identity strong{display:block;font-size:13px;line-height:1.2}.identity small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 11px;font-size:11px;cursor:pointer}.btn:hover{border-color:var(--accent)}.hero{padding:62px 0 35px;display:grid;grid-template-columns:1.3fr .7fr;gap:36px;align-items:end}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;letter-spacing:-.065em;margin:13px 0 17px;max-width:690px}.hero p{font-size:16px;color:var(--muted);max-width:620px;margin:0;line-height:1.7}.hero-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}.panel-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.panel-top b{color:var(--text);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.stat{background:var(--surface2);border-radius:9px;padding:11px}.stat strong{display:block;font-size:22px;letter-spacing:-.05em}.stat span{font-size:10px;color:var(--muted)}
+.section{padding:27px 0 36px;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:17px}.section-head h2{font-size:21px;letter-spacing:-.04em;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:4px 0 0}.section-tag{font-size:10px;color:var(--muted)}
+.continue{display:grid;grid-template-columns:1.1fr .9fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.continue-copy{padding:24px}.continue-copy h3{font-size:22px;letter-spacing:-.04em;margin:8px 0}.continue-copy p{color:var(--muted);font-size:13px;max-width:470px}.continue-visual{background:var(--soft);display:flex;align-items:center;justify-content:center;padding:25px;min-height:190px}.play{width:64px;height:64px;border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-size:23px;box-shadow:var(--shadow)}.link{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:12px;font-weight:750;margin-top:8px}.link:hover{text-decoration:underline}.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.unit-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .18s,border-color .18s;display:flex;flex-direction:column;min-height:185px}.unit-card:hover{transform:translateY(-2px);border-color:var(--accent)}.unit-card.featured{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}.unit-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.unit-index{width:27px;height:27px;border-radius:7px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:11px}.unit-card h3{font-size:16px;letter-spacing:-.025em;line-height:1.3;margin:13px 0 7px}.unit-card p{font-size:12px;color:var(--muted);margin:0 0 13px}.unit-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.unit-foot b{color:var(--accent);font-size:11px}.hours{white-space:nowrap}
+.lab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px}.lab span{font-size:10px;color:var(--accent);font-weight:800}.lab strong{display:block;font-size:12px;margin:5px 0 3px}.lab small{font-size:10px;color:var(--muted)}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.resource{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px}.resource .symbol{font-size:17px;color:var(--accent)}.resource strong{display:block;margin:8px 0 4px;font-size:13px}.resource p{margin:0;color:var(--muted);font-size:11px}
+.note{background:var(--soft);border-radius:10px;padding:14px 17px;color:var(--text);font-size:12px}.note b{color:var(--accent)}
+.footer{padding:24px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}
+@media(max-width:760px){.shell{padding:0 19px}.hero{grid-template-columns:1fr;padding-top:42px;gap:22px}.continue{grid-template-columns:1fr}.continue-visual{min-height:125px;order:-1}.unit-grid{grid-template-columns:1fr 1fr}.lab-grid{grid-template-columns:1fr 1fr}.resource-grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:480px){.unit-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.stats{gap:5px}.stat{padding:9px}.stat strong{font-size:19px}.footer{display:block}.footer span{display:block;margin:4px 0}}
+@media print{.top{position:static}.actions{display:none}.unit-card{break-inside:avoid}.hero{padding-top:20px}body{background:white;color:#111}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell top-inner">
+  <a class="identity" href="#home"><span class="mark">103</span><span><strong>BCA Tutor</strong><small>Digital Logic · First Semester</small></span></a>
+  <div class="actions"><button class="btn" id="themeToggle" type="button">◐ <span id="themeLabel">Dark mode</span></button><button class="btn" onclick="window.print()" type="button">Print</button></div>
+</div></header>
+<main class="shell" id="home">
+  <section class="hero">
+    <div><div class="eyebrow">Tribhuvan University · BCA 2025 Curriculum</div>
+      <h1>Digital Logic<span style="color:var(--accent)">.</span></h1>
+      <p>Understand how digital systems represent information, make decisions, and process data. Your learning space for BCA 103 — from the first binary digit to complete digital circuits.</p>
+    </div>
+    <aside class="hero-panel">
+      <div class="panel-top"><b>Course overview</b><span>Semester I</span></div>
+      <div class="stats">
+        <div class="stat"><strong>3</strong><span>Credits</span></div>
+        <div class="stat"><strong>48</strong><span>Theory hours</span></div>
+        <div class="stat"><strong>48</strong><span>Lab hours</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Pick up where you left off</h2><p>Start with the introductory lesson.</p></div><span class="section-tag">RECOMMENDED START</span></div>
+    <a class="continue" href="./1/1.html">
+      <div class="continue-copy"><div class="eyebrow">Chapter 01 · Introduction</div><h3>Introduction to Digital Logic</h3><p>What information is, how computers represent it, why binary uses 0 and 1, and what digital logic makes possible.</p><span class="link">Open lesson <span aria-hidden="true">↗</span></span></div>
+      <div class="continue-visual"><div class="play" aria-hidden="true">▶</div></div>
+    </a>
+  </section>
+
+  <section class="section" id="units">
+    <div class="section-head"><div><h2>Course contents</h2><p>Five units, arranged around the official BCA 103 syllabus.</p></div><span class="section-tag">48 THEORY HOURS</span></div>
+    <div class="unit-grid">
+      <a class="unit-card featured" href="./1/index.html">
+        <div class="unit-meta"><span class="unit-index">01</span><span class="hours">8 theory hours</span></div>
+        <h3>Digital Design Fundamentals and Number System</h3>
+        <p>Analog and digital signals, number systems, signed numbers, complements, binary arithmetic and codes.</p>
+        <div class="unit-foot"><span>Foundations · Number systems</span><b>Explore unit ↗</b></div>
+      </a>
+      <a class="unit-card" href="./2/index.html">
+        <div class="unit-meta"><span class="unit-index">02</span><span class="hours">8 theory hours</span></div>
+        <h3>Boolean Algebra and its Simplification</h3>
+        <p>Logic gates, Boolean laws, SOP/POS, canonical forms, Karnaugh maps and Quine–McCluskey.</p>
+        <div class="unit-foot"><span>Boolean logic · Minimisation</span><b>Explore unit ↗</b></div>
+      </a>
+      <a class="unit-card" href="./3/index.html">
+        <div class="unit-meta"><span class="unit-index">03</span><span class="hours">10 theory hours</span></div>
+        <h3>Combinational Logic Design</h3>
+        <p>Adders, subtractors, encoders, decoders, multiplexers, demultiplexers, comparators and code converters.</p>
+        <div class="unit-foot"><span>Combinational circuits</span><b>Explore unit ↗</b></div>
+      </a>
+      <a class="unit-card" href="./4/index.html">
+        <div class="unit-meta"><span class="unit-index">04</span><span class="hours">10 theory hours</span></div>
+        <h3>Sequential Logic Design</h3>
+        <p>State diagrams, triggering, latches, RS/D/T/JK flip-flops and sequential circuit design.</p>
+        <div class="unit-foot"><span>Memory · State · Flip-flops</span><b>Explore unit ↗</b></div>
+      </a>
+      <a class="unit-card" href="./5/index.html">
+        <div class="unit-meta"><span class="unit-index">05</span><span class="hours">12 theory hours</span></div>
+        <h3>Counters and Registers</h3>
+        <p>Ripple and synchronous counters, modulus counters, ring counters and shift registers.</p>
+        <div class="unit-foot"><span>Counting · Data movement</span><b>Explore unit ↗</b></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="lab">
+    <div class="section-head"><div><h2>Laboratory roadmap</h2><p>Eight practical exercises listed in the course syllabus.</p></div><span class="section-tag">48 LAB HOURS</span></div>
+    <div class="lab-grid">
+      <div class="lab"><span>LAB 01</span><strong>Logic gates</strong><small>Familiarisation with logic gates</small></div>
+      <div class="lab"><span>LAB 02</span><strong>De Morgan’s law</strong><small>Verification using NAND and NOR</small></div>
+      <div class="lab"><span>LAB 03</span><strong>Adders</strong><small>Half adder and full adder</small></div>
+      <div class="lab"><span>LAB 04</span><strong>Subtractors</strong><small>Half subtractor and full subtractor</small></div>
+      <div class="lab"><span>LAB 05</span><strong>Combinational blocks</strong><small>Encoder, decoder, MUX and DEMUX</small></div>
+      <div class="lab"><span>LAB 06</span><strong>RS and D flip-flops</strong><small>Study and verify operation</small></div>
+      <div class="lab"><span>LAB 07</span><strong>T and JK flip-flops</strong><small>Study and verify operation</small></div>
+      <div class="lab"><span>LAB 08</span><strong>Counters</strong><small>Synchronous and asynchronous</small></div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px">The syllabus identifies a Digital Logic Trainer Kit, breadboard and simulator as laboratory tools.</p>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="section-head"><div><h2>Study resources</h2><p>Use these alongside the unit notes as you progress.</p></div></div>
+    <div class="resource-grid">
+      <div class="resource"><div class="symbol">▤</div><strong>Lesson notes</strong><p>Read concepts in a structured, navigable format with examples and explanations.</p></div>
+      <div class="resource"><div class="symbol">✎</div><strong>Practice questions</strong><p>Test definitions, reasoning, conversions, simplification and circuit design.</p></div>
+      <div class="resource"><div class="symbol">⌁</div><strong>Lab practice</strong><p>Connect theory to circuit behaviour using a trainer kit, breadboard or simulator.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="note"><b>About course hours:</b> Unit hours shown above are the official theory-hour allocations in the TU BCA 2025 syllabus. The course has 48 theory hours and 48 laboratory hours. These percentages or hours should not be interpreted as examination-mark weightage; the syllabus does not provide a fixed unit-wise marks distribution.</div>
+  </section>
+  <footer class="footer"><span>BCA Tutor · BCA 103 Digital Logic</span><span>Tribhuvan University · BCA 2025 · First Semester</span></footer>
+</main>
+<script>
+const root=document.documentElement,button=document.getElementById('themeToggle'),label=document.getElementById('themeLabel');
+function applyTheme(t){root.dataset.theme=t;label.textContent=t==='dark'?'Light mode':'Dark mode'}
+const saved=localStorage.getItem('bca103-theme');applyTheme(saved||((matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
+button.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t);localStorage.setItem('bca103-theme',t)});
+</script>
+</body>
+</html>
