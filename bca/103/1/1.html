@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BCA 103 Digital Logic — Chapter 1 introductory lesson, video, notes and practice.">
+<title>Introduction to Digital Logic · BCA 103</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f8fa;--surface:#fff;--surface-2:#f1f3f6;--text:#202733;--muted:#687384;
+  --line:#e4e8ee;--accent:#315d83;--accent-soft:#eaf1f7;--code:#eef2f6;
+  --shadow:0 8px 30px rgba(25,42,62,.055);--sidebar:260px;
+}
+[data-theme="dark"]{
+  color-scheme:dark;--bg:#11161d;--surface:#171f29;--surface-2:#202a36;--text:#e8edf3;
+  --muted:#a1adbb;--line:#2b3745;--accent:#9fc5e5;--accent-soft:#233649;--code:#202a36;
+  --shadow:0 8px 30px rgba(0,0,0,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit}
+.layout{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:28px 18px 24px;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:10}
+.brand{padding:0 12px 25px;border-bottom:1px solid var(--line)}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.brand strong{display:block;font-size:18px;letter-spacing:-.03em;margin-top:4px}
+.brand span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.nav-label{margin:23px 12px 9px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+nav a{display:flex;align-items:center;gap:11px;padding:8px 12px;border-radius:8px;color:var(--muted);font-size:13px;margin:2px 0}
+nav a:hover,nav a.active{background:var(--accent-soft);color:var(--accent);text-decoration:none}
+.nav-num{font-size:10px;opacity:.75;width:17px}
+.side-bottom{margin-top:auto;padding:14px 12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+.side-bottom strong{color:var(--text);font-weight:650}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{height:62px;position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,68px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--text);font-weight:600}
+.top-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 11px;cursor:pointer;font-size:12px}
+.icon-btn:hover{border-color:var(--accent)}
+.content{max-width:1000px;margin:0 auto;padding:46px clamp(20px,5vw,68px) 90px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:750}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.055em;margin:13px 0 16px;font-weight:730;max-width:760px}
+.lead{font-size:17px;color:var(--muted);max-width:690px;line-height:1.65;margin:0 0 25px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 32px}
+.pill{background:var(--surface-2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 10px;font-size:11px}
+.video-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:var(--shadow);margin:0 0 34px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:9px;background:#0d1117}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-caption{display:flex;justify-content:space-between;gap:12px;padding:11px 5px 1px;color:var(--muted);font-size:12px}
+.video-caption strong{color:var(--text);font-weight:650}
+.section{padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:85px}
+.section h2{font-size:25px;letter-spacing:-.035em;line-height:1.25;margin:0 0 10px}
+.section h3{font-size:17px;letter-spacing:-.02em;margin:25px 0 8px}
+.section p{margin:9px 0;color:var(--muted)}
+.section p strong{color:var(--text)}
+.kicker{font-size:11px;color:var(--accent);font-weight:750;letter-spacing:.11em;text-transform:uppercase;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.note-card{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:17px 18px}
+.note-card h3{margin:0 0 6px;font-size:15px}
+.note-card p{font-size:13px;margin:0}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 17px;border-radius:0 9px 9px 0;margin:18px 0;color:var(--text)}
+.callout p{color:inherit;margin:0;font-size:13px}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 15px;margin:12px 0;color:var(--text);font-size:14px}
+table{width:100%;border-collapse:collapse;margin:15px 0;background:var(--surface);border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
+th{background:var(--surface-2);font-weight:650;color:var(--text)}
+td{color:var(--muted)}tr:last-child td{border-bottom:0}
+.unit-list{display:grid;gap:9px;margin:17px 0}
+.unit{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.unit-no{width:29px;height:29px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);border-radius:7px;font-size:12px;font-weight:700}
+.unit strong{display:block;font-size:13px}.unit small{color:var(--muted);font-size:11px}
+.hours{color:var(--muted);font-size:11px;white-space:nowrap}
+.question{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:11px 0;overflow:hidden}
+.question summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:14px;font-weight:620;display:flex;gap:12px;align-items:flex-start}
+.question summary::-webkit-details-marker{display:none}
+.question summary:before{content:"+";color:var(--accent);font-size:17px;line-height:1.2}
+.question[open] summary:before{content:"−"}
+.answer{padding:0 17px 15px 44px;color:var(--muted);font-size:13px}
+.quiz-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:20px}
+.quiz-box h3{margin:0 0 5px}
+.quiz-q{padding:14px 0;border-top:1px solid var(--line)}
+.quiz-q p{color:var(--text);font-weight:600;margin:0 0 8px;font-size:13px}
+.option{display:block;margin:7px 0;color:var(--muted);font-size:13px;cursor:pointer}
+.option input{accent-color:var(--accent);margin-right:7px}
+.quiz-result{font-size:13px;color:var(--accent);font-weight:650;margin:12px 0 0}
+.primary{border:0;background:var(--accent);color:white;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:650;cursor:pointer}
+[data-theme="dark"] .primary{color:#101820}
+.checklist{list-style:none;padding:0;margin:14px 0}
+.checklist li{margin:9px 0;color:var(--muted);font-size:13px}
+.checklist input{accent-color:var(--accent);margin-right:9px}
+.footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px}
+.progress-track{position:fixed;top:0;left:var(--sidebar);right:0;height:2px;background:transparent;z-index:20}
+.progress-bar{height:100%;width:0;background:var(--accent)}
+.mobile-brand{display:none}
+@media(max-width:820px){
+ :root{--sidebar:0px}.sidebar{position:sticky;top:0;width:100%;height:auto;padding:10px 16px;border-right:0;border-bottom:1px solid var(--line);display:block}
+ .brand{display:flex;align-items:center;justify-content:space-between;padding:0;border:0}.brand strong{font-size:15px;margin:0}.brand small,.brand span,.nav-label,.side-bottom{display:none}
+ nav{display:flex;overflow-x:auto;gap:4px;padding-top:8px}nav a{white-space:nowrap;padding:6px 9px;font-size:11px;margin:0}.nav-num{display:none}
+ .main{margin-left:0}.topbar{height:49px;padding:0 18px}.content{padding-top:30px}
+ .progress-track{left:0}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.video-caption{display:block}.video-caption span{display:block;margin-top:3px}.unit{grid-template-columns:30px 1fr}.hours{grid-column:2}.footer{display:block}.footer span{display:block;margin:4px 0}}
+@media print{
+ .sidebar,.topbar,.progress-track,.top-actions,.quiz-box button{display:none!important}
+ .main{margin:0}.content{max-width:none;padding:0 15px}.video-card{break-inside:avoid}
+ body{background:white;color:#111;--muted:#444;--surface:#fff;--line:#ddd}
+ details .answer{display:block}a{color:#111}
+}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progress"></div></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">
+    <div><small>BCA Tutor · BCA 103</small><strong>Digital Logic</strong><span>First Semester · TU 2025</span></div>
+  </div>
+  <div class="nav-label">On this page</div>
+  <nav id="navigation">
+    <a href="#lesson" class="active"><span class="nav-num">01</span> Lesson video</a>
+    <a href="#overview"><span class="nav-num">02</span> Learning goals</a>
+    <a href="#information"><span class="nav-num">03</span> Information & computers</a>
+    <a href="#digital"><span class="nav-num">04</span> Digital values</a>
+    <a href="#logic"><span class="nav-num">05</span> Digital logic</a>
+    <a href="#applications"><span class="nav-num">06</span> Applications</a>
+    <a href="#roadmap"><span class="nav-num">07</span> Course roadmap</a>
+    <a href="#practice"><span class="nav-num">08</span> Practice questions</a>
+    <a href="#recap"><span class="nav-num">09</span> Quick recap</a>
+  </nav>
+  <div class="side-bottom"><strong>Study at your pace.</strong><br>Watch · Understand · Practise</div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumb">BCA 103 <span> / </span> <b>Chapter 1 · Introduction</b></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ <span id="themeLabel">Dark mode</span></button>
+      <button class="icon-btn" type="button" onclick="window.print()">Print</button>
+    </div>
+  </header>
+
+  <article class="content">
+    <section id="lesson">
+      <div class="eyebrow">Chapter 01 · Getting started</div>
+      <h1>Introduction to<br>Digital Logic</h1>
+      <p class="lead">Before we build circuits or simplify Boolean expressions, let’s understand how computers represent information and why digital systems work with two values: 0 and 1.</p>
+      <div class="meta">
+        <span class="pill">Approx. 10–15 min</span><span class="pill">Beginner friendly</span><span class="pill">Video + notes + practice</span>
+      </div>
+      <div class="video-card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/GxFhLCjuew0?si=xHt3Ffu25CJsMw0F" title="Introduction to Digital Logic — BCA Tutor" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-caption"><strong>Watch the lesson</strong><span>BCA Tutor · BCA 103 Digital Logic</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="kicker">Start here</div>
+      <h2>What you will learn</h2>
+      <p>By the end of this introductory lesson, you should be able to explain these ideas in your own words:</p>
+      <div class="grid">
+        <div class="note-card"><h3>01 · Information</h3><p>What information is and how a computer represents or processes it.</p></div>
+        <div class="note-card"><h3>02 · Binary values</h3><p>Why digital systems use 0 and 1, and what a bit represents.</p></div>
+        <div class="note-card"><h3>03 · Digital logic</h3><p>What digital logic means and how it relates to electronic circuits.</p></div>
+        <div class="note-card"><h3>04 · Course roadmap</h3><p>The main areas you will study throughout BCA 103.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="information">
+      <div class="kicker">Concept 01</div>
+      <h2>Information and computers</h2>
+      <p><strong>Information</strong> is data that has meaning to us. It may be a number, a word, a picture, a sound, or an instruction. A computer needs a way to represent this information internally so that its electronic components can process it.</p>
+      <p>Unlike humans, computers do not directly understand letters, pictures, or sounds in the way we experience them. These forms of information are encoded into patterns of values that the computer can store, process, and transmit.</p>
+      <div class="callout"><p><strong>Think of it this way:</strong> A photograph looks like an image to us. Inside a digital device, it is represented using data — ultimately as patterns of binary digits.</p></div>
+      <h3>From real-world information to digital representation</h3>
+      <p>A computer represents information using two basic digital states. Those states are commonly written as <strong>0</strong> and <strong>1</strong>. Different combinations of these values can represent different kinds of information.</p>
+    </section>
+
+    <section class="section" id="digital">
+      <div class="kicker">Concept 02</div>
+      <h2>Digital values: 0 and 1</h2>
+      <p>A digital system works with distinct, separate values rather than representing every possible value along a continuous range. In the basic binary system used in digital logic, the two possible values are 0 and 1.</p>
+      <div class="grid">
+        <div class="note-card"><h3>0 · LOW / OFF</h3><p>Often used to represent a low logic level or an OFF state in a simple digital circuit.</p></div>
+        <div class="note-card"><h3>1 · HIGH / ON</h3><p>Often used to represent a high logic level or an ON state in a simple digital circuit.</p></div>
+      </div>
+      <p>The words LOW and HIGH, or OFF and ON, are useful introductory descriptions. The exact voltage ranges that represent logic 0 and logic 1 depend on the electronic technology being used.</p>
+      <h3>What is a bit?</h3>
+      <p>A <strong>bit</strong> (short for <em>binary digit</em>) is the smallest basic unit of digital information. A bit can hold one of two values:</p>
+      <div class="formula">1 bit = 0 or 1</div>
+      <p>When bits are grouped together, they can represent more information. For example, a sequence of bits can encode a number, a character, or part of a digital image.</p>
+      <table>
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Binary</td><td>A number system that uses only 0 and 1.</td></tr>
+          <tr><td>Bit</td><td>One binary digit — either 0 or 1.</td></tr>
+          <tr><td>Digital value</td><td>A value represented as one of a set of distinct states.</td></tr>
+          <tr><td>Logic level</td><td>A voltage range interpreted by a circuit as a logical 0 or 1.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><p><strong>Remember:</strong> A bit is not literally an ON/OFF switch in every computer component. 0 and 1 are logical values represented physically by electrical states.</p></div>
+    </section>
+
+    <section class="section" id="logic">
+      <div class="kicker">Concept 03</div>
+      <h2>What is digital logic?</h2>
+      <p><strong>Digital logic</strong> is the foundation used to design and understand digital systems. It deals with binary values and the rules by which those values are processed by digital circuits.</p>
+      <p>A digital circuit receives one or more binary inputs, processes them according to a logical operation, and produces an output. The output is also represented using digital values.</p>
+      <h3>Why do we need logic?</h3>
+      <p>Digital circuits can do more than simply store 0s and 1s. By applying logical rules, they can make decisions and perform operations. For example, digital circuits can compare values and are used to build systems that perform arithmetic operations such as addition and subtraction.</p>
+      <div class="formula">Binary inputs → Logic operation → Binary output</div>
+      <p>This input–operation–output idea is one of the most important patterns to remember as you begin this subject.</p>
+    </section>
+
+    <section class="section" id="applications">
+      <div class="kicker">Concept 04</div>
+      <h2>Where is digital logic used?</h2>
+      <p>Digital logic is used wherever digital information must be processed, stored, or controlled. It is a basic building block of modern electronic and computing systems.</p>
+      <div class="grid">
+        <div class="note-card"><h3>Computers</h3><p>Processors use digital circuits to process instructions and data.</p></div>
+        <div class="note-card"><h3>Mobile devices</h3><p>Phones use digital systems for communication, storage, and applications.</p></div>
+        <div class="note-card"><h3>Digital electronics</h3><p>Electronic devices use logic circuits to control their operations.</p></div>
+        <div class="note-card"><h3>Embedded systems</h3><p>Digital logic helps control devices designed for specific tasks.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="kicker">BCA 103 · TU 2025</div>
+      <h2>Your Digital Logic roadmap</h2>
+      <p>This introductory lesson gives you the starting point. The official BCA 103 course is organised into five units, with 48 theory hours and 48 laboratory hours.</p>
+      <div class="unit-list">
+        <div class="unit"><div class="unit-no">1</div><div><strong>Digital Design Fundamentals and Number System</strong><small>Signals, number systems, representations and binary arithmetic</small></div><div class="hours">8 hours</div></div>
+        <div class="unit"><div class="unit-no">2</div><div><strong>Boolean Algebra and its Simplification</strong><small>Logic gates, Boolean laws, SOP/POS, K-maps and minimisation</small></div><div class="hours">8 hours</div></div>
+        <div class="unit"><div class="unit-no">3</div><div><strong>Combinational Logic Design</strong><small>Adders, subtractors, encoders, decoders, MUX/DEMUX and more</small></div><div class="hours">10 hours</div></div>
+        <div class="unit"><div class="unit-no">4</div><div><strong>Sequential Logic Design</strong><small>State, triggering, latches and flip-flops</small></div><div class="hours">10 hours</div></div>
+        <div class="unit"><div class="unit-no">5</div><div><strong>Counters and Registers</strong><small>Asynchronous/synchronous counters and shift registers</small></div><div class="hours">12 hours</div></div>
+      </div>
+      <p><small>Hours above are the official unit-wise theory hours in the TU BCA 2025 syllabus. They are teaching-hour allocations, not examination-mark percentages.</small></p>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="kicker">Check your understanding</div>
+      <h2>Practice questions</h2>
+      <p>Try answering each question before opening the explanation. These questions check the concepts introduced in this lesson.</p>
+      <h3>A · Short-answer questions</h3>
+      <details class="question"><summary>1. What is information, and why does a computer need to represent it?</summary><div class="answer">Information is meaningful data such as numbers, text, images, or sound. A computer needs to encode information into forms its electronic components can store and process.</div></details>
+      <details class="question"><summary>2. What is a digital system?</summary><div class="answer">A digital system represents and processes information using distinct values or states. In basic digital logic, these are represented using binary 0 and 1.</div></details>
+      <details class="question"><summary>3. Define a bit.</summary><div class="answer">A bit, or binary digit, is the smallest basic unit of digital information. It can have one of two values: 0 or 1.</div></details>
+      <details class="question"><summary>4. What do logic 0 and logic 1 commonly represent?</summary><div class="answer">In a simple introductory model, logic 0 is associated with LOW or OFF and logic 1 with HIGH or ON. Physically, circuits interpret voltage ranges as these logical values.</div></details>
+      <details class="question"><summary>5. What is digital logic?</summary><div class="answer">Digital logic is the set of principles and operations used to process binary values in digital circuits. Circuits use logical operations to produce outputs from inputs.</div></details>
+      <details class="question"><summary>6. Give two examples of operations or tasks performed using digital circuits.</summary><div class="answer">Examples include comparing binary values and performing arithmetic operations such as addition and subtraction.</div></details>
+      <h3>B · Think and explain</h3>
+      <details class="question"><summary>7. Why are 0 and 1 useful for electronic systems?</summary><div class="answer">They provide two distinct states that electronic circuits can reliably distinguish. These states form a simple foundation for representing and processing digital information.</div></details>
+      <details class="question"><summary>8. Explain the relationship between binary values and digital circuits.</summary><div class="answer">Binary values are the logical information used by a digital circuit. The circuit physically represents those values through electrical states, processes them using logic operations, and produces a binary output.</div></details>
+      <details class="question"><summary>9. A digital circuit receives two binary inputs and produces one output. What happens inside the circuit?</summary><div class="answer">The circuit applies a defined logic operation to the input values. The result of that operation determines the output value.</div></details>
+      <details class="question"><summary>10. Name the five main units of BCA 103.</summary><div class="answer">Digital Design Fundamentals and Number System; Boolean Algebra and its Simplification; Combinational Logic Design; Sequential Logic Design; and Counters and Registers.</div></details>
+
+      <div class="quiz-box">
+        <h3>Quick self-check</h3>
+        <p>Choose one answer for each question, then check your score.</p>
+        <form id="quiz">
+          <div class="quiz-q"><p>1. How many values can one bit represent?</p>
+            <label class="option"><input type="radio" name="q1" value="a"> One</label>
+            <label class="option"><input type="radio" name="q1" value="b"> Two</label>
+            <label class="option"><input type="radio" name="q1" value="c"> Ten</label>
+          </div>
+          <div class="quiz-q"><p>2. Which two symbols are used in the basic binary system?</p>
+            <label class="option"><input type="radio" name="q2" value="a"> 0 and 1</label>
+            <label class="option"><input type="radio" name="q2" value="b"> 1 and 2</label>
+            <label class="option"><input type="radio" name="q2" value="c"> 0 to 9</label>
+          </div>
+          <div class="quiz-q"><p>3. What does a digital circuit do?</p>
+            <label class="option"><input type="radio" name="q3" value="a"> Only displays pictures</label>
+            <label class="option"><input type="radio" name="q3" value="b"> Processes digital inputs using logic operations</label>
+            <label class="option"><input type="radio" name="q3" value="c"> Converts every signal into sound</label>
+          </div>
+          <div class="quiz-q"><p>4. Which is the smallest basic unit of digital information?</p>
+            <label class="option"><input type="radio" name="q4" value="a"> Byte</label>
+            <label class="option"><input type="radio" name="q4" value="b"> Bit</label>
+            <label class="option"><input type="radio" name="q4" value="c"> File</label>
+          </div>
+          <button class="primary" type="submit">Check my answers</button>
+          <button class="icon-btn" type="reset" id="resetQuiz">Reset</button>
+          <p class="quiz-result" id="quizResult" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="recap">
+      <div class="kicker">Before you move on</div>
+      <h2>Lesson recap</h2>
+      <ul class="checklist">
+        <li><label><input type="checkbox"> I can explain what information is and why computers encode it.</label></li>
+        <li><label><input type="checkbox"> I understand that binary uses only 0 and 1.</label></li>
+        <li><label><input type="checkbox"> I can define a bit in one sentence.</label></li>
+        <li><label><input type="checkbox"> I can explain the basic input → logic operation → output idea.</label></li>
+        <li><label><input type="checkbox"> I can name the five units in the BCA 103 course.</label></li>
+      </ul>
+      <div class="callout"><p><strong>Key idea to remember:</strong> Digital systems represent information using distinct states. In basic digital logic, those states are represented by binary 0 and 1. Digital circuits process these values according to logical rules.</p></div>
+      <div class="footer"><span>BCA Tutor · BCA 103 Digital Logic</span><span>Chapter 1 · Introduction to Digital Logic</span></div>
+    </section>
+  </article>
+</main>
+</div>
+<script>
+const root=document.documentElement;
+const themeButton=document.getElementById('themeToggle');
+const themeLabel=document.getElementById('themeLabel');
+function setTheme(theme){root.dataset.theme=theme;themeLabel.textContent=theme==='dark'?'Light mode':'Dark mode';}
+const savedTheme=localStorage.getItem('bca103-theme');
+setTheme(savedTheme||((window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'));
+themeButton.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';setTheme(next);localStorage.setItem('bca103-theme',next);});
+const progress=document.getElementById('progress');
+function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const links=[...document.querySelectorAll('#navigation a')];
+const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();const answers={q1:'b',q2:'a',q3:'b',q4:'b'};let score=0;let answered=0;for(const [q,a] of Object.entries(answers)){const chosen=document.querySelector('input[name="'+q+'"]:checked');if(chosen){answered++;if(chosen.value===a)score++;}}const out=document.getElementById('quizResult');if(answered<4){out.textContent='Please answer all four questions first. ('+answered+'/4 answered)';return;}out.textContent='You scored '+score+' out of 4. '+(score===4?'Excellent — you have the basics.':score>=2?'Good start. Review the explanations for any missed questions.':'Revisit the notes, then try again.');});
+document.getElementById('resetQuiz').addEventListener('click',()=>{document.getElementById('quizResult').textContent='';});
+</script>
+</body>
+</html>
