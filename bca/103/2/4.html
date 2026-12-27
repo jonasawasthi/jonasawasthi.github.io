@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCA 103 — Quine–McCluskey & NAND/NOR Implementation</title>
+<style>
+:root{--bg:#f3f6fb;--paper:#fff;--ink:#172238;--muted:#64718a;--blue:#2859bd;--pale:#eaf0ff;--green:#e8f7ef;--line:#dce3ed;--orange:#fff4df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142d62,#3266c9);color:white;padding:42px 20px}
+header .wrap,main,nav .wrap{max-width:1050px;margin:auto}
+header h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:12px 0}
+header p{color:#e4ecff;max-width:800px}
+.tag{border:1px solid #ffffff77;border-radius:30px;padding:5px 12px;font-size:.8rem}
+nav{position:sticky;top:0;background:#ffffffed;border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;overflow:auto;gap:6px;padding:9px 14px}
+nav a{white-space:nowrap;text-decoration:none;color:#34415b;padding:6px 9px;border-radius:7px;font-size:.85rem}
+nav a:hover{background:var(--pale)}
+main{padding:25px 16px 60px}
+section,.intro,.quiz{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;scroll-margin-top:65px}
+h2{font-size:1.5rem;margin:0 0 10px}
+h3{margin:23px 0 7px;font-size:1.1rem}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{padding:15px;border:1px solid var(--line);border-radius:10px}
+.formula{background:var(--pale);border-left:4px solid var(--blue);padding:13px 16px;margin:13px 0;border-radius:7px;font-weight:650;overflow-wrap:anywhere}
+.good{background:var(--green);padding:13px;border-radius:8px;margin:12px 0}
+.warn{background:var(--orange);padding:13px;border-radius:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:9px;text-align:center}
+th{background:#edf2fa}
+td.left,th.left{text-align:left}
+code{background:#edf1f7;padding:2px 5px;border-radius:4px}
+pre{background:#101b30;color:#e7efff;padding:15px;border-radius:9px;overflow:auto}
+.steps{padding-left:23px}
+.steps li{padding:5px 0}
+button{background:var(--blue);color:white;border:0;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:650}
+button.secondary{background:#e8edf6;color:#25324a}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q label{display:block;cursor:pointer;padding:3px}
+.answer{display:none;color:#147a53;margin-top:7px}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){section,.intro,.quiz{padding:16px}table{font-size:.82rem}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">BCA 103 · DIGITAL LOGIC · UNIT 2</span>
+<h1>Quine–McCluskey & Logic Gate Implementation</h1>
+<p>A detailed study guide to tabular Boolean minimisation, prime implicants, essential prime implicants, minimum-cover selection, and NAND-only / NOR-only circuit implementation.</p>
+</div></header>
+<nav><div class="wrap">
+<a href="#overview">Overview</a>
+<a href="#qm">Quine–McCluskey</a>
+<a href="#example">Solved example</a>
+<a href="#five">Five variables</a>
+<a href="#nand">NAND only</a>
+<a href="#nor">NOR only</a>
+<a href="#practice">Practice</a>
+<a href="#revision">Revision</a>
+</div></nav>
+<main>
+
+<div class="intro" id="overview">
+<h2>What are we learning?</h2>
+<p>Boolean expressions can be simplified using Boolean algebra and Karnaugh maps. The Quine–McCluskey method provides a systematic tabular procedure, particularly useful when the number of variables becomes large.</p>
+<div class="grid">
+<div class="card"><b>Quine–McCluskey</b><p>Uses binary representations and systematic combining to minimise Boolean functions.</p></div>
+<div class="card"><b>NAND-only</b><p>Builds a circuit using NAND gates alone.</p></div>
+<div class="card"><b>NOR-only</b><p>Builds a circuit using NOR gates alone.</p></div>
+</div>
+<div class="warn"><b>Syllabus scope:</b> BCA 103 Unit 2 specifies Quine–McCluskey tabular minimisation up to five variables and implementation using NAND-only or NOR-only gates. Prime implicants, essential prime implicants and charts are the explanatory steps used to learn the tabular method.</div>
+<p><b>Prerequisites:</b> Binary numbers, minterms, SOP, POS, Boolean laws and De Morgan's theorems.</p>
+</div>
+
+<section id="qm">
+<h2>1. Introduction to the Quine–McCluskey method</h2>
+<p>The <b>Quine–McCluskey method</b> is a tabular method for minimising Boolean functions. It follows a fixed process instead of relying on visually identifying groups as in a K-map.</p>
+<h3>Why use it?</h3>
+<ul>
+<li>It gives a systematic procedure for simplifying Boolean functions.</li>
+<li>It can handle functions with several variables.</li>
+<li>It helps identify all prime implicants.</li>
+<li>It provides a chart-based way to select a minimum expression.</li>
+</ul>
+<div class="formula">Minterms → Binary → Group by number of 1s → Combine → Prime implicants → Chart → Minimum expression</div>
+<h3>The basic symbols</h3>
+<table>
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>0</td><td>Variable is complemented in a product term.</td></tr>
+<tr><td>1</td><td>Variable is uncomplemented in a product term.</td></tr>
+<tr><td>–</td><td>Variable is eliminated because it changes.</td></tr>
+</table>
+<p>For example, with variables A, B, C:</p>
+<table>
+<tr><th>Binary pattern</th><th>Boolean term</th><th>Explanation</th></tr>
+<tr><td>000</td><td>A′B′C′</td><td>All variables are 0.</td></tr>
+<tr><td>101</td><td>AB′C</td><td>A=1, B=0, C=1.</td></tr>
+<tr><td>1–1</td><td>AC</td><td>B changes and disappears.</td></tr>
+<tr><td>–01</td><td>B′C</td><td>A changes and disappears.</td></tr>
+<tr><td>––1</td><td>C</td><td>A and B change and disappear.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>2. Step 1 — Convert minterms into binary</h2>
+<p>Suppose the function is:</p>
+<div class="formula">F(A,B,C) = Σm(0,1,2,5,6,7)</div>
+<p>There are three variables, so every minterm must be represented using exactly three bits.</p>
+<table>
+<tr><th>Minterm</th><th>Binary ABC</th><th>Number of 1s</th></tr>
+<tr><td>0</td><td>000</td><td>0</td></tr>
+<tr><td>1</td><td>001</td><td>1</td></tr>
+<tr><td>2</td><td>010</td><td>1</td></tr>
+<tr><td>5</td><td>101</td><td>2</td></tr>
+<tr><td>6</td><td>110</td><td>2</td></tr>
+<tr><td>7</td><td>111</td><td>3</td></tr>
+</table>
+<p><b>How to convert:</b> Write each decimal minterm as a binary number and add leading zeros until it has the required number of bits.</p>
+<div class="good">For five variables, every minterm must have five bits. For example, decimal 6 becomes 00110, not 110.</div>
+</section>
+
+<section>
+<h2>3. Step 2 — Group by number of 1s</h2>
+<p>Place binary terms into groups according to how many 1s they contain.</p>
+<table>
+<tr><th>Group</th><th>Minterms</th><th>Binary patterns</th></tr>
+<tr><td>0 ones</td><td>0</td><td>000</td></tr>
+<tr><td>1 one</td><td>1, 2</td><td>001, 010</td></tr>
+<tr><td>2 ones</td><td>5, 6</td><td>101, 110</td></tr>
+<tr><td>3 ones</td><td>7</td><td>111</td></tr>
+</table>
+<p><b>Why group them?</b> Terms can only combine when they differ in exactly one bit. Terms in adjacent 1-count groups are the candidates to compare.</p>
+</section>
+
+<section>
+<h2>4. Step 3 — Combine terms</h2>
+<p>Compare terms in neighbouring groups. If two terms differ in exactly one bit, replace that differing bit with a dash (–).</p>
+<h3>Example comparisons</h3>
+<table>
+<tr><th>First term</th><th>Second term</th><th>Combined term</th><th>Result</th></tr>
+<tr><td>000</td><td>001</td><td>00–</td><td>Combine</td></tr>
+<tr><td>000</td><td>010</td><td>0–0</td><td>Combine</td></tr>
+<tr><td>001</td><td>101</td><td>–01</td><td>Combine</td></tr>
+<tr><td>010</td><td>110</td><td>–10</td><td>Combine</td></tr>
+<tr><td>101</td><td>111</td><td>1–1</td><td>Combine</td></tr>
+<tr><td>000</td><td>111</td><td>Not valid</td><td>Three bits differ</td></tr>
+</table>
+<div class="warn"><b>Important rule:</b> Two terms can combine only if they differ in exactly one position and have identical dash positions. Do not combine terms that differ in two or more positions.</div>
+<h3>What does a dash mean?</h3>
+<p>Consider 00–:</p>
+<ul>
+<li>A=0, so A′ remains.</li>
+<li>B=0, so B′ remains.</li>
+<li>C changes, so C disappears.</li>
+</ul>
+<div class="formula">00– = A′B′</div>
+</section>
+
+<section id="example">
+<h2>5. Complete solved example — Quine–McCluskey</h2>
+<p>Minimise:</p>
+<div class="formula">F(A,B,C) = Σm(0,1,2,5,6,7)</div>
+<h3>Stage A — Binary conversion</h3>
+<table>
+<tr><th>m</th><th>Binary</th><th>1-count</th></tr>
+<tr><td>0</td><td>000</td><td>0</td></tr>
+<tr><td>1</td><td>001</td><td>1</td></tr>
+<tr><td>2</td><td>010</td><td>1</td></tr>
+<tr><td>5</td><td>101</td><td>2</td></tr>
+<tr><td>6</td><td>110</td><td>2</td></tr>
+<tr><td>7</td><td>111</td><td>3</td></tr>
+</table>
+<h3>Stage B — First combination round</h3>
+<p>Compare terms from adjacent groups.</p>
+<table>
+<tr><th>Pair</th><th>Combined pattern</th><th>Covered minterms</th></tr>
+<tr><td>000, 001</td><td>00–</td><td>0,1</td></tr>
+<tr><td>000, 010</td><td>0–0</td><td>0,2</td></tr>
+<tr><td>001, 101</td><td>–01</td><td>1,5</td></tr>
+<tr><td>010, 110</td><td>–10</td><td>2,6</td></tr>
+<tr><td>101, 111</td><td>1–1</td><td>5,7</td></tr>
+<tr><td>110, 111</td><td>11–</td><td>6,7</td></tr>
+</table>
+<h3>Stage C — Try combining again</h3>
+<p>Now compare the newly generated patterns. For example:</p>
+<ul>
+<li>00– and 10– differ in the first bit, so they combine to –0–.</li>
+<li>0–0 and 1–0 combine to – – 0, but 1–0 was not generated from the given minterms.</li>
+</ul>
+<p>In this example, the valid second-round combinations are:</p>
+<table>
+<tr><th>Patterns</th><th>Combined pattern</th><th>Covered minterms</th></tr>
+<tr><td>00– and 10–</td><td>–0–</td><td>0,1,4,5</td></tr>
+<tr><td>0–0 and 1–0</td><td>––0</td><td>Not available</td></tr>
+</table>
+<p>The pattern 10– is not present because minterms 4 and 5 are not both included in the original function. Therefore, the first combination round produces the prime implicants listed below.</p>
+<div class="warn">When carrying out the method, only combine terms that were actually generated in the previous round. A hypothetical missing term cannot be introduced just to create a larger group.</div>
+<h3>Stage D — Prime implicants</h3>
+<p>A <b>prime implicant</b> is a product term that cannot be combined further to eliminate another variable.</p>
+<p>For this function, the first-round terms that cannot be combined further are:</p>
+<table>
+<tr><th>Pattern</th><th>Boolean term</th><th>Minterms covered</th></tr>
+<tr><td>00–</td><td>A′B′</td><td>0,1</td></tr>
+<tr><td>0–0</td><td>A′C′</td><td>0,2</td></tr>
+<tr><td>–01</td><td>B′C</td><td>1,5</td></tr>
+<tr><td>–10</td><td>BC′</td><td>2,6</td></tr>
+<tr><td>1–1</td><td>AC</td><td>5,7</td></tr>
+<tr><td>11–</td><td>AB</td><td>6,7</td></tr>
+</table>
+<h3>Stage E — Prime implicant chart</h3>
+<p>Use a chart to show which prime implicants cover each minterm.</p>
+<table>
+<tr><th>Prime implicant</th><th>0</th><th>1</th><th>2</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>A′B′</td><td>✓</td><td>✓</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>A′C′</td><td>✓</td><td></td><td>✓</td><td></td><td></td><td></td></tr>
+<tr><td>B′C</td><td></td><td>✓</td><td></td><td>✓</td><td></td><td></td></tr>
+<tr><td>BC′</td><td></td><td></td><td>✓</td><td></td><td>✓</td><td></td></tr>
+<tr><td>AC</td><td></td><td></td><td></td><td>✓</td><td></td><td>✓</td></tr>
+<tr><td>AB</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td></tr>
+</table>
+<p>Every minterm in this chart is covered by two prime implicants. There are no essential prime implicants.</p>
+<div class="warn"><b>Correction to the example's second-round illustration:</b> the six first-round terms above are all valid prime implicants for this particular function. None can combine into a valid four-minterm implicant because the required complete set of four minterms is not present. This is a useful example of a function whose prime implicants are all pairs.</div>
+<h3>Stage F — Select a minimum cover</h3>
+<p>We need to cover all six minterms. One valid minimum selection is:</p>
+<ul>
+<li>A′B′ covers 0 and 1.</li>
+<li>BC′ covers 2 and 6.</li>
+<li>AC covers 5 and 7.</li>
+</ul>
+<div class="formula">F = A′B′ + BC′ + AC</div>
+<p>Three pairs cover all six minterms. This is a minimum cover for this example.</p>
+</section>
+
+<section>
+<h2>6. Prime implicants and essential prime implicants</h2>
+<h3>Prime implicant</h3>
+<p>A product term that covers one or more minterms and cannot be combined into a larger valid implicant.</p>
+<h3>Essential prime implicant</h3>
+<p>A prime implicant is <b>essential</b> if it covers at least one minterm that no other prime implicant covers.</p>
+<div class="formula">A minterm covered by exactly one prime implicant → that implicant is essential.</div>
+<h3>How to identify one</h3>
+<ol class="steps">
+<li>Draw the prime implicant chart.</li>
+<li>Inspect each minterm column.</li>
+<li>If a column contains only one check mark, its row is essential.</li>
+<li>Select all essential prime implicants first.</li>
+<li>Remove the minterms they cover.</li>
+<li>Cover any remaining minterms using the fewest suitable implicants.</li>
+</ol>
+<div class="good"><b>Remember:</b> Every essential prime implicant must be selected. Other prime implicants may be optional alternatives.</div>
+</section>
+
+<section>
+<h2>7. Minimum-cover selection</h2>
+<p>The prime implicant chart can sometimes have multiple possible covers. The goal is to select a set of implicants that covers every required minterm while keeping the expression simple.</p>
+<h3>Selection strategy</h3>
+<ol class="steps">
+<li>Select every essential prime implicant.</li>
+<li>Cross out all minterms covered by those selections.</li>
+<li>Look at the uncovered minterms.</li>
+<li>Select the smallest useful combination of remaining prime implicants.</li>
+<li>Compare alternatives if more than one minimum cover exists.</li>
+</ol>
+<p>In general, prefer a cover with fewer product terms and fewer total literals. If two covers have the same number of terms, compare their literal counts.</p>
+</section>
+
+<section id="five">
+<h2>8. Quine–McCluskey for five variables</h2>
+<p>The procedure is exactly the same for five variables. The only difference is that binary patterns contain five positions.</p>
+<div class="formula">A B C D E</div>
+<p>There are 2⁵ = 32 possible minterms, numbered 0 through 31.</p>
+<h3>Worked example — five variables</h3>
+<p>Minimise:</p>
+<div class="formula">F(A,B,C,D,E) = Σm(0,1,2,3,8,9,10,11,16,17,18,19,24,25,26,27)</div>
+<p>Convert to five-bit binary:</p>
+<table>
+<tr><th>Minterms</th><th>Binary patterns</th></tr>
+<tr><td>0–3</td><td>00000, 00001, 00010, 00011</td></tr>
+<tr><td>8–11</td><td>01000, 01001, 01010, 01011</td></tr>
+<tr><td>16–19</td><td>10000, 10001, 10010, 10011</td></tr>
+<tr><td>24–27</td><td>11000, 11001, 11010, 11011</td></tr>
+</table>
+<p>Look at the bit positions:</p>
+<ul>
+<li>A changes between 0 and 1.</li>
+<li>B changes between 0 and 1.</li>
+<li>C is always 0.</li>
+<li>D is always 0.</li>
+<li>E changes between 0 and 1.</li>
+</ul>
+<p>All 16 minterms form one group of 16. Only C and D remain fixed.</p>
+<div class="formula">F = C′D′</div>
+<div class="good">This illustrates the five-variable method: combine terms repeatedly until the largest valid implicants remain. A group of 16 eliminates four variables.</div>
+</section>
+
+<section id="nand">
+<h2>9. Logic gate implementation</h2>
+<p>Once a Boolean expression has been simplified, it can be implemented using logic gates.</p>
+<p>Normally, a circuit may use AND, OR and NOT gates. However, NAND and NOR are called <b>universal gates</b> because either type alone can implement any Boolean function.</p>
+<div class="grid">
+<div class="card"><b>NAND gate</b><p>NOT-AND. Its output is the complement of the AND operation.</p><div class="formula">Y = (AB)′</div></div>
+<div class="card"><b>NOR gate</b><p>NOT-OR. Its output is the complement of the OR operation.</p><div class="formula">Y = (A+B)′</div></div>
+</div>
+<h3>Why are they universal?</h3>
+<p>Each can independently implement NOT, AND and OR operations. Since these operations are sufficient to construct Boolean functions, NAND and NOR are universal.</p>
+<h3>Truth tables</h3>
+<table>
+<tr><th>A</th><th>B</th><th>NAND (AB)′</th><th>NOR (A+B)′</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</table>
+</section>
+
+<section>
+<h2>10. NAND as a universal gate</h2>
+<p>We can build NOT, AND and OR using NAND gates only.</p>
+<h3>NOT using NAND</h3>
+<p>Connect both inputs of the NAND gate to A.</p>
+<div class="formula">A NAND A = (AA)′ = A′</div>
+<h3>AND using NAND</h3>
+<p>First generate (AB)′, then invert that result using a second NAND gate.</p>
+<div class="formula">X = A NAND B = (AB)′<br>Y = X NAND X = AB</div>
+<h3>OR using NAND</h3>
+<p>Use De Morgan's theorem:</p>
+<div class="formula">A+B = (A′B′)′</div>
+<p>First invert A and B with NAND gates, then NAND those outputs.</p>
+<div class="formula">A′ = A NAND A<br>B′ = B NAND B<br>Y = A′ NAND B′ = A+B</div>
+<h3>Worked example — NAND-only implementation</h3>
+<p>Implement:</p>
+<div class="formula">F = AB + CD</div>
+<p>Step 1: Apply double negation to the complete expression.</p>
+<div class="formula">F = ((AB + CD)′)′</div>
+<p>Step 2: Use De Morgan's theorem on the inner complemented sum.</p>
+<div class="formula">F = ((AB)′ · (CD)′)′</div>
+<p>Step 3: Recognise the NAND operations.</p>
+<ul>
+<li>NAND gate 1 produces X = (AB)′.</li>
+<li>NAND gate 2 produces Y = (CD)′.</li>
+<li>NAND gate 3 combines X and Y.</li>
+</ul>
+<div class="formula">F = X NAND Y = ((AB)′(CD)′)′</div>
+<p><b>Final circuit:</b> three NAND gates. The first two produce complemented products, and the third produces the final output.</p>
+</section>
+
+<section id="nor">
+<h2>11. NOR as a universal gate</h2>
+<p>We can also build NOT, OR and AND using NOR gates only.</p>
+<h3>NOT using NOR</h3>
+<div class="formula">A NOR A = (A+A)′ = A′</div>
+<h3>OR using NOR</h3>
+<p>First generate (A+B)′, then invert it using a second NOR gate.</p>
+<div class="formula">X = A NOR B = (A+B)′<br>Y = X NOR X = A+B</div>
+<h3>AND using NOR</h3>
+<p>Apply De Morgan's theorem:</p>
+<div class="formula">AB = (A′+B′)′</div>
+<p>Invert A and B using NOR gates, then NOR those outputs.</p>
+<div class="formula">A′ = A NOR A<br>B′ = B NOR B<br>Y = A′ NOR B′ = AB</div>
+<h3>Worked example — NOR-only implementation</h3>
+<p>Implement the POS expression:</p>
+<div class="formula">F = (A+B)(C+D)</div>
+<p>Step 1: Generate the complement of each sum using NOR gates.</p>
+<div class="formula">X = (A+B)′<br>Y = (C+D)′</div>
+<p>Step 2: NOR the two intermediate outputs.</p>
+<div class="formula">F = (X+Y)′</div>
+<p>Step 3: Substitute:</p>
+<div class="formula">F = ((A+B)′ + (C+D)′)′<br>F = (A+B)(C+D)</div>
+<p><b>Final circuit:</b> three NOR gates. Two first-level NOR gates create the complemented sum terms, and a final NOR gate combines them.</p>
+</section>
+
+<section>
+<h2>12. Choosing NAND or NOR implementation</h2>
+<table>
+<tr><th>Expression type</th><th>Natural implementation</th><th>Reason</th></tr>
+<tr><td>SOP</td><td>NAND–NAND</td><td>Each first-level NAND complements a product; the final NAND performs the required OR.</td></tr>
+<tr><td>POS</td><td>NOR–NOR</td><td>Each first-level NOR complements a sum; the final NOR performs the required AND.</td></tr>
+</table>
+<div class="warn"><b>Exam tip:</b> For a NAND-only question, try converting the simplified function into SOP form. For a NOR-only question, try converting it into POS form. Then apply De Morgan's theorem carefully.</div>
+<h3>General NAND–NAND structure</h3>
+<p>For F = AB + CD:</p>
+<div class="formula">F = ((AB)′(CD)′)′</div>
+<h3>General NOR–NOR structure</h3>
+<p>For F = (A+B)(C+D):</p>
+<div class="formula">F = ((A+B)′ + (C+D)′)′</div>
+</section>
+
+<section>
+<h2>13. Common examination mistakes</h2>
+<table>
+<tr><th class="left">Mistake</th><th class="left">Correct approach</th></tr>
+<tr><td class="left">Using the wrong number of binary bits</td><td class="left">Use exactly as many bits as there are variables.</td></tr>
+<tr><td class="left">Combining terms with two different bits</td><td class="left">Only one differing bit is allowed.</td></tr>
+<tr><td class="left">Combining incompatible dash positions</td><td class="left">Dash positions must match.</td></tr>
+<tr><td class="left">Forgetting to track covered minterms</td><td class="left">Carry the complete minterm set through every round.</td></tr>
+<tr><td class="left">Calling every implicant essential</td><td class="left">An essential PI uniquely covers at least one required minterm.</td></tr>
+<tr><td class="left">Leaving minterms uncovered</td><td class="left">The final cover must include every required minterm.</td></tr>
+<tr><td class="left">Using AND/OR gates in a NAND-only answer</td><td class="left">Express every operation using NAND gates only.</td></tr>
+<tr><td class="left">Forgetting the final inversion</td><td class="left">Use the complete De Morgan transformation.</td></tr>
+</table>
+</section>
+
+<section class="quiz" id="practice">
+<h2>14. Interactive practice quiz</h2>
+<p class="muted">Select an answer for each question and check your score.</p>
+<div class="q" data-a="b"><b>1. How many minterms exist for five variables?</b>
+<label><input type="radio" name="q1" value="a"> 16</label>
+<label><input type="radio" name="q1" value="b"> 32</label>
+<label><input type="radio" name="q1" value="c"> 64</label>
+<div class="answer">Correct: 2⁵ = 32.</div></div>
+<div class="q" data-a="c"><b>2. What does a dash mean in a combined binary term?</b>
+<label><input type="radio" name="q2" value="a"> Variable is always 1</label>
+<label><input type="radio" name="q2" value="b"> Variable is always 0</label>
+<label><input type="radio" name="q2" value="c"> Variable has been eliminated</label>
+<div class="answer">Correct: the variable changes and disappears from the product term.</div></div>
+<div class="q" data-a="a"><b>3. What is a prime implicant?</b>
+<label><input type="radio" name="q3" value="a"> An implicant that cannot be combined further</label>
+<label><input type="radio" name="q3" value="b"> Any minterm</label>
+<label><input type="radio" name="q3" value="c"> A maxterm only</label>
+<div class="answer">Correct: a prime implicant cannot be enlarged by another valid combination.</div></div>
+<div class="q" data-a="b"><b>4. When is a prime implicant essential?</b>
+<label><input type="radio" name="q4" value="a"> When it covers every minterm</label>
+<label><input type="radio" name="q4" value="b"> When it uniquely covers at least one minterm</label>
+<label><input type="radio" name="q4" value="c"> When it has five literals</label>
+<div class="answer">Correct: it is the only PI covering at least one required minterm.</div></div>
+<div class="q" data-a="c"><b>5. Which gate can implement NOT by joining both inputs together?</b>
+<label><input type="radio" name="q5" value="a"> AND</label>
+<label><input type="radio" name="q5" value="b"> OR</label>
+<label><input type="radio" name="q5" value="c"> NAND</label>
+<div class="answer">Correct: A NAND A = A′.</div></div>
+<div class="q" data-a="a"><b>6. Which gate is natural for SOP NAND-only implementation?</b>
+<label><input type="radio" name="q6" value="a"> NAND–NAND</label>
+<label><input type="radio" name="q6" value="b"> NOR–NOR</label>
+<label><input type="radio" name="q6" value="c"> AND–OR</label>
+<div class="answer">Correct: NAND–NAND implements an SOP expression.</div></div>
+<div class="q" data-a="b"><b>7. Which expression is suitable for a NOR–NOR structure?</b>
+<label><input type="radio" name="q7" value="a"> SOP</label>
+<label><input type="radio" name="q7" value="b"> POS</label>
+<label><input type="radio" name="q7" value="c"> Binary arithmetic</label>
+<div class="answer">Correct: NOR–NOR naturally implements POS.</div></div>
+<div class="q" data-a="c"><b>8. How many NAND gates implement AB + CD in the basic NAND–NAND form?</b>
+<label><input type="radio" name="q8" value="a"> 1</label>
+<label><input type="radio" name="q8" value="b"> 2</label>
+<label><input type="radio" name="q8" value="c"> 3</label>
+<div class="answer">Correct: two first-level NAND gates and one final NAND gate.</div></div>
+<button onclick="check()">Check answers</button>
+<button class="secondary" onclick="resetQuiz()">Reset</button>
+<p id="score" aria-live="polite"></p>
+</section>
+
+<section id="revision">
+<h2>15. Final revision cheatsheet</h2>
+<table>
+<tr><th class="left">Topic</th><th class="left">Remember</th></tr>
+<tr><td class="left">Quine–McCluskey</td><td class="left">Binary conversion → grouping → combining → prime implicants → chart → minimum cover.</td></tr>
+<tr><td class="left">Binary grouping</td><td class="left">Group by the number of 1s.</td></tr>
+<tr><td class="left">Combining</td><td class="left">Exactly one differing bit; replace it with –.</td></tr>
+<tr><td class="left">Prime implicant</td><td class="left">Cannot be combined further.</td></tr>
+<tr><td class="left">Essential PI</td><td class="left">Uniquely covers at least one minterm.</td></tr>
+<tr><td class="left">Minimum cover</td><td class="left">Cover every minterm with the simplest set of PIs.</td></tr>
+<tr><td class="left">NAND NOT</td><td class="left">A NAND A = A′</td></tr>
+<tr><td class="left">NAND AND</td><td class="left">(A NAND B) NAND itself = AB</td></tr>
+<tr><td class="left">NAND OR</td><td class="left">A′ NAND B′ = A+B</td></tr>
+<tr><td class="left">NOR NOT</td><td class="left">A NOR A = A′</td></tr>
+<tr><td class="left">NOR OR</td><td class="left">(A NOR B) NOR itself = A+B</td></tr>
+<tr><td class="left">NOR AND</td><td class="left">A′ NOR B′ = AB</td></tr>
+<tr><td class="left">SOP implementation</td><td class="left">NAND–NAND</td></tr>
+<tr><td class="left">POS implementation</td><td class="left">NOR–NOR</td></tr>
+</table>
+<h3>Unit 2 completion checklist</h3>
+<ul>
+<li>Explain the Quine–McCluskey method.</li>
+<li>Convert minterms into binary representations.</li>
+<li>Group binary terms by number of 1s.</li>
+<li>Combine terms using dash notation.</li>
+<li>Identify prime and essential prime implicants.</li>
+<li>Construct a prime implicant chart.</li>
+<li>Find a minimum cover.</li>
+<li>Apply the method to functions with up to five variables.</li>
+<li>Implement Boolean expressions using NAND-only gates.</li>
+<li>Implement Boolean expressions using NOR-only gates.</li>
+</ul>
+<div class="good"><b>You have reached the end of the remaining Unit 2 topics.</b> Practise at least one complete tabular minimisation problem and one NAND-only and NOR-only conversion before moving to Unit 3.</div>
+</section>
+<footer>BCA 103 · Digital Logic · Unit 2<br>Quine–McCluskey and Logic Gate Implementation</footer>
+</main>
+<script>
+function check(){
+ let qs=[...document.querySelectorAll('.q')],score=0;
+ qs.forEach(q=>{
+  let v=q.querySelector('input:checked');
+  let ok=v&&v.value===q.dataset.a;
+  if(ok)score++;
+  let a=q.querySelector('.answer');
+  a.style.display='block';
+  a.style.color=ok?'#147a53':'#a12d35';
+ });
+ document.getElementById('score').textContent='Your score: '+score+' / '+qs.length;
+}
+function resetQuiz(){
+ document.querySelectorAll('.q input').forEach(x=>x.checked=false);
+ document.querySelectorAll('.answer').forEach(x=>x.style.display='none');
+ document.getElementById('score').textContent='';
+}
+</script>
+</body>
+</html>
