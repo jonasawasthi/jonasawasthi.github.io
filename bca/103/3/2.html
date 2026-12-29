@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCA 103 · Section 3.2 — Implementation of Data Processing Circuits</title>
+<style>
+:root{--navy:#102b4e;--blue:#1e5b91;--cyan:#dff2fb;--ink:#172536;--muted:#627184;--paper:#f4f7fb;--line:#d8e1eb;--gold:#f3bd55;--green:#167a57;--red:#b43c3c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#0d2544,#174d78);color:#fff;padding:42px max(22px,calc((100% - 1100px)/2)) 34px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b8d7ef;font-weight:800}.hero{max-width:1100px;margin:auto}h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}.hero p{max-width:760px;color:#d6e7f4;margin:12px 0 0}.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 11px;font-size:12px;color:#eaf5fc}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap;padding:0 max(14px,calc((100% - 1100px)/2));box-shadow:0 4px 14px #102b4e0b}nav a{display:inline-block;padding:13px 12px;color:var(--blue);text-decoration:none;font-weight:700;font-size:13px}nav a:hover{background:var(--cyan)}
+main{max-width:1100px;margin:30px auto;padding:0 18px}.intro{background:#e8f2fa;border-left:4px solid var(--blue);padding:16px 18px;border-radius:8px;margin-bottom:25px}.section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);margin:22px 0;box-shadow:0 8px 26px #163b5b08}.section h2{color:var(--navy);font-size:25px;line-height:1.2;margin:0 0 8px}.section h3{color:var(--blue);font-size:18px;margin:25px 0 8px}.sub{color:var(--muted);margin:0 0 18px}.tag{display:inline-block;color:#164b75;background:#e7f2fa;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fbfdff}.card h4{margin:0 0 6px;color:var(--navy)}.formula{background:#f0f5fa;border:1px solid #dbe7f1;border-radius:8px;padding:11px 14px;font:600 16px ui-monospace,monospace;overflow:auto}.note{background:#fff8e8;border-left:4px solid var(--gold);padding:12px 14px;border-radius:7px;margin:14px 0}.good{background:#eaf7f1;border-left:4px solid var(--green);padding:12px 14px;border-radius:7px;margin:14px 0}
+.diagram{width:100%;height:auto;display:block;background:#fbfdff;border:1px solid var(--line);border-radius:10px;margin:12px 0}.diagram text{font-family:ui-sans-serif,system-ui,sans-serif;fill:#172536;font-size:13px}.diagram .wire{stroke:#243c55;stroke-width:2;fill:none}.diagram .box{fill:#e8f2fa;stroke:#1e5b91;stroke-width:2}.diagram .gate{fill:#fff4d8;stroke:#a66b14;stroke-width:2}.diagram .label{font-size:11px;fill:#526579}.diagram .out{fill:#e7f6ef;stroke:#167a57;stroke-width:2}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}th{background:#eaf1f7;color:var(--navy)}td:first-child{text-align:center}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}label{font-weight:650;color:#33475d}select,input[type=number],input[type=text]{border:1px solid #b9c9d8;border-radius:7px;padding:8px 10px;font:inherit;background:#fff;color:var(--ink)}button{border:0;background:var(--blue);color:white;border-radius:7px;padding:9px 14px;font-weight:750;cursor:pointer}button:hover{background:var(--navy)}button.secondary{background:#e8f0f7;color:var(--navy)}.result{font-weight:750;color:var(--green);min-height:28px;margin:8px 0}.bit{display:inline-flex;align-items:center;justify-content:center;background:#e8f2fa;border:1px solid #b8d0e2;border-radius:6px;min-width:35px;padding:5px 8px;font-family:ui-monospace,monospace;font-weight:800}
+details{border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:10px 0;background:#fcfdff}summary{cursor:pointer;font-weight:750;color:var(--blue)}.checklist label{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-weight:500}.small{font-size:13px;color:var(--muted)}footer{max-width:1100px;margin:28px auto 50px;padding:0 18px;color:var(--muted);font-size:13px}
+@media print{body{background:#fff}nav,.controls button{display:none}.section{break-inside:avoid;box-shadow:none}.section a{color:inherit}header{background:#fff;color:#000;padding:20px}.hero p,.kicker{color:#333}.pill{border-color:#aaa;color:#333}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="kicker">BCA Tutor · Teaching Room · BCA 103 Digital Logic</div>
+<h1>Implementation of Data Processing Circuits</h1>
+<p>Section 3.2 · Interactive study guide for multiplexers, demultiplexers, parallel binary adders, magnitude comparators, code converters, and parity circuits.</p>
+<div class="meta"><span class="pill">Tribhuvan University · BCA 2025</span><span class="pill">First Semester</span><span class="pill">Unit 3 · Combinational Logic Design</span><span class="pill">Section 3.2</span></div>
+</div></header>
+<nav>
+<a href="#map">Lesson map</a><a href="#mux">3.2.1 MUX / DEMUX</a><a href="#adder">3.2.2 Parallel adder</a><a href="#comparator">3.2.3 Comparator</a><a href="#codes">3.2.4 Code converters</a><a href="#parity">3.2.5 Parity</a><a href="#practice">Practice</a>
+</nav>
+<main>
+<div class="intro"><b>Scope and syllabus alignment.</b> This guide follows the five subtopics shown under <b>3.2 Implementation of data processing circuits</b> in the supplied syllabus image. The broader BCA 103 syllabus also expects students to explain and design these circuits, construct MUX/DEMUX circuits, implement a Boolean function using a MUX, design parallel adders and 2-bit/4-bit comparators, and design code-conversion and parity circuits. Explanations and worked examples below are supporting teaching material, not extra official syllabus headings.</div>
+
+<section class="section" id="map"><span class="tag">START HERE</span><h2>Lesson map & learning outcomes</h2><p>By the end of this section, you should be able to explain each circuit, read its block/logic diagram, work through its truth table or arithmetic, and solve basic design questions.</p>
+<div class="grid">
+<div class="card"><h4>3.2.1 · Data selection</h4><p>Explain how a MUX selects one input and how a DEMUX routes one input to one output.</p></div>
+<div class="card"><h4>3.2.2 · Addition</h4><p>Explain a multi-bit parallel adder and trace carry propagation between full-adder stages.</p></div>
+<div class="card"><h4>3.2.3 · Comparison</h4><p>Compare two binary words and identify A>B, A=B, or A&lt;B for 2-bit and 4-bit inputs.</p></div>
+<div class="card"><h4>3.2.4 · Code conversion</h4><p>Understand conversion between coded representations using truth tables and logic functions.</p></div>
+<div class="card"><h4>3.2.5 · Error detection</h4><p>Generate and check even/odd parity using XOR relationships.</p></div>
+</div>
+<h3>Where this sits in Unit 3</h3><p>Unit 3 is <b>Combinational Logic Design</b>. Section 3.2 is about circuits that process or route data. Their outputs depend on the present inputs; these circuits do not store a previous state.</p>
+<div class="formula">Combinational circuit: Output = f(present inputs)</div>
+</section>
+
+<section class="section" id="mux"><span class="tag">3.2.1</span><h2>Multiplexers and Demultiplexers</h2>
+<h3>Multiplexer (MUX)</h3><p>A <b>multiplexer</b> is a many-to-one data selector. It has multiple data inputs, select lines, and one output. The binary value on the select lines chooses which input is connected to the output.</p>
+<div class="grid"><div class="card"><b>2ⁿ data inputs</b><p>For n select lines, a standard MUX can select among 2ⁿ inputs.</p></div><div class="card"><b>One output</b><p>Only the selected data input appears at Y at a time.</p></div><div class="card"><b>Example</b><p>A 4-to-1 MUX has D₀–D₃, two select lines S₁,S₀, and output Y.</p></div></div>
+<svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="4 to 1 multiplexer block diagram">
+<rect x="300" y="55" width="190" height="190" rx="10" class="box"/><text x="395" y="145" text-anchor="middle" font-size="20">4 : 1</text><text x="395" y="168" text-anchor="middle">MUX</text>
+<path class="wire" d="M85 85 H300 M85 125 H300 M85 175 H300 M85 215 H300 M490 150 H675 M395 245 V278"/>
+<g><text x="95" y="75">D₀</text><text x="95" y="115">D₁</text><text x="95" y="165">D₂</text><text x="95" y="205">D₃</text><text x="630" y="138">Y</text><text x="405" y="270">S₁, S₀</text></g>
+<text x="35" y="35" class="label">DATA INPUTS</text><text x="615" y="35" class="label">SELECTED OUTPUT</text><text x="300" y="292" class="label">Two select lines choose one of four inputs</text>
+</svg>
+<h3>4-to-1 MUX selection table</h3>
+<table><tr><th>S₁</th><th>S₀</th><th>Selected input</th><th>Output</th></tr><tr><td>0</td><td>0</td><td>D₀</td><td>Y = D₀</td></tr><tr><td>0</td><td>1</td><td>D₁</td><td>Y = D₁</td></tr><tr><td>1</td><td>0</td><td>D₂</td><td>Y = D₂</td></tr><tr><td>1</td><td>1</td><td>D₃</td><td>Y = D₃</td></tr></table>
+<div class="formula">Y = D₀·S̅₁·S̅₀ + D₁·S̅₁·S₀ + D₂·S₁·S̅₀ + D₃·S₁·S₀</div>
+<div class="note"><b>Remember:</b> Select lines decide <i>which input</i> is connected. They are not the data inputs themselves.</div>
+<h3>Try the 4-to-1 MUX</h3><p>Change the select bits and the four data inputs. The output updates immediately.</p>
+<div class="controls"><label for="muxs1">S₁</label><select id="muxs1"><option>0</option><option>1</option></select><label for="muxs0">S₀</label><select id="muxs0"><option>0</option><option>1</option></select></div>
+<div class="controls" id="muxdata"><label>D₀ <select><option>0</option><option selected>1</option></select></label><label>D₁ <select><option selected>0</option><option>1</option></select></label><label>D₂ <select><option>0</option><option selected>1</option></select></label><label>D₃ <select><option selected>0</option><option>1</option></select></label></div>
+<div class="result" id="muxresult">Selected input: D₀ · Output Y = 1</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+<h3>Demultiplexer (DEMUX)</h3><p>A <b>demultiplexer</b> performs the reverse routing operation: it takes one data input and sends it to exactly one of several outputs, selected by its select lines.</p>
+<svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="1 to 4 demultiplexer block diagram">
+<rect x="300" y="55" width="190" height="190" rx="10" class="box"/><text x="395" y="145" text-anchor="middle" font-size="20">1 : 4</text><text x="395" y="168" text-anchor="middle">DEMUX</text>
+<path class="wire" d="M85 150 H300 M490 85 H675 M490 125 H675 M490 175 H675 M490 215 H675 M395 245 V278"/>
+<g><text x="95" y="140">D</text><text x="630" y="75">Y₀</text><text x="630" y="115">Y₁</text><text x="630" y="165">Y₂</text><text x="630" y="205">Y₃</text><text x="405" y="270">S₁, S₀</text></g>
+<text x="35" y="35" class="label">ONE DATA INPUT</text><text x="615" y="35" class="label">OUTPUT LINES</text>
+</svg>
+<table><tr><th>S₁</th><th>S₀</th><th>Active output</th><th>Other outputs</th></tr><tr><td>0</td><td>0</td><td>Y₀ = D</td><td>0</td></tr><tr><td>0</td><td>1</td><td>Y₁ = D</td><td>0</td></tr><tr><td>1</td><td>0</td><td>Y₂ = D</td><td>0</td></tr><tr><td>1</td><td>1</td><td>Y₃ = D</td><td>0</td></tr></table>
+<h3>Try the 1-to-4 DEMUX</h3><div class="controls"><label>Data D <select id="demuxd"><option>0</option><option selected>1</option></select></label><label>S₁ <select id="demuxs1"><option>0</option><option>1</option></select></label><label>S₀ <select id="demuxs0"><option>0</option><option>1</option></select></label></div><div class="result" id="demuxresult">Outputs Y₀…Y₃ = 1, 0, 0, 0</div>
+<div class="good"><b>Quick distinction:</b> MUX = many inputs → one output. DEMUX = one input → many outputs.</div>
+</section>
+
+<section class="section" id="adder"><span class="tag">3.2.2</span><h2>Parallel Binary Adder</h2>
+<p>A <b>parallel binary adder</b> adds two binary numbers of the same bit width. It is built by connecting full adders in stages. Each stage adds one pair of corresponding bits and the carry from the previous, less-significant stage.</p>
+<div class="formula">For each bit i: Sᵢ = Aᵢ ⊕ Bᵢ ⊕ Cᵢ<br>Cᵢ₊₁ = AᵢBᵢ + AᵢCᵢ + BᵢCᵢ</div>
+<svg class="diagram" viewBox="0 0 800 330" role="img" aria-label="Four bit ripple carry parallel adder made of four full adders">
+<g>
+<rect x="90" y="95" width="130" height="120" rx="8" class="box"/><rect x="270" y="95" width="130" height="120" rx="8" class="box"/><rect x="450" y="95" width="130" height="120" rx="8" class="box"/><rect x="630" y="95" width="130" height="120" rx="8" class="box"/>
+<g text-anchor="middle"><text x="155" y="145">FULL ADDER</text><text x="335" y="145">FULL ADDER</text><text x="515" y="145">FULL ADDER</text><text x="695" y="145">FULL ADDER</text><text x="155" y="169" class="label">bit 0 · LSB</text><text x="335" y="169" class="label">bit 1</text><text x="515" y="169" class="label">bit 2</text><text x="695" y="169" class="label">bit 3 · MSB</text></g>
+<path class="wire" d="M125 35 V95 M185 35 V95 M305 35 V95 M365 35 V95 M485 35 V95 M545 35 V95 M665 35 V95 M725 35 V95"/>
+<g text-anchor="middle"><text x="125" y="25">A₀</text><text x="185" y="25">B₀</text><text x="305" y="25">A₁</text><text x="365" y="25">B₁</text><text x="485" y="25">A₂</text><text x="545" y="25">B₂</text><text x="665" y="25">A₃</text><text x="725" y="25">B₃</text></g>
+<path class="wire" d="M35 155 H90 M220 155 H270 M400 155 H450 M580 155 H630 M760 155 H785"/>
+<g><text x="28" y="143">C₀</text><text x="235" y="143" class="label">C₁</text><text x="415" y="143" class="label">C₂</text><text x="595" y="143" class="label">C₃</text><text x="770" y="143">C₄</text></g>
+<path class="wire" d="M155 215 V270 M335 215 V270 M515 215 V270 M695 215 V270"/>
+<g text-anchor="middle"><text x="155" y="292">S₀</text><text x="335" y="292">S₁</text><text x="515" y="292">S₂</text><text x="695" y="292">S₃</text></g>
+<text x="400" y="320" text-anchor="middle" class="label">Each carry-out feeds the next stage; C₀ = 0 for ordinary addition</text>
+</g></svg>
+<p class="small">Conceptual four-stage ripple-carry arrangement. Each FA receives Aᵢ, Bᵢ and Cᵢ; it produces Sᵢ and Cᵢ₊₁. The first carry-in is commonly C₀ = 0 for ordinary addition. The final carry C₄ is the carry-out.</p>
+<h3>Full-adder truth table (one stage)</h3>
+<table><tr><th>A</th><th>B</th><th>Cᵢ (carry-in)</th><th>Sum S</th><th>Carry Cᵢ₊₁</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<h3>Interactive 4-bit addition</h3><p>Enter two unsigned 4-bit values (0–15). The tool shows the binary result including a possible fifth carry bit.</p>
+<div class="controls"><label>A <input type="number" id="addA" min="0" max="15" value="9"></label><label>B <input type="number" id="addB" min="0" max="15" value="6"></label><button id="addBtn">Add</button></div><div class="result" id="addResult">1001 + 0110 = 01111 (decimal 15)</div>
+<div class="note"><b>Timing idea:</b> In a ripple-carry adder, a later stage may need to wait for the previous stage's carry. This carry propagation contributes to delay as the bit width increases.</div>
+</section>
+
+<section class="section" id="comparator"><span class="tag">3.2.3</span><h2>Magnitude Comparator (2-bit and 4-bit)</h2>
+<p>A <b>magnitude comparator</b> compares two binary numbers and indicates whether A is greater than B, equal to B, or less than B. These three outputs are mutually exclusive for a valid comparison.</p>
+<div class="grid"><div class="card"><h4>A &gt; B</h4><p>Greater-than output is 1; the other two are 0.</p></div><div class="card"><h4>A = B</h4><p>Equality output is 1; the other two are 0.</p></div><div class="card"><h4>A &lt; B</h4><p>Less-than output is 1; the other two are 0.</p></div></div>
+<svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="Magnitude comparator block diagram">
+<rect x="250" y="55" width="240" height="135" rx="10" class="box"/><text x="370" y="105" text-anchor="middle" font-size="19">Magnitude</text><text x="370" y="130" text-anchor="middle" font-size="19">Comparator</text>
+<path class="wire" d="M70 90 H250 M70 155 H250 M490 80 H680 M490 120 H680 M490 160 H680"/>
+<text x="90" y="78">A (n bits)</text><text x="90" y="143">B (n bits)</text><text x="600" y="68">A &gt; B</text><text x="600" y="108">A = B</text><text x="600" y="148">A &lt; B</text>
+</svg>
+<h3>How comparison works</h3><p>Start at the most-significant bit (MSB). If the bits differ, that bit decides the result. If they are equal, move to the next bit. If all corresponding bits match, A = B.</p>
+<div class="formula">For each bit: Xᵢ = Aᵢ XNOR Bᵢ (bit equality)</div>
+<p>For a 2-bit comparator, with A = A₁A₀ and B = B₁B₀:</p>
+<div class="formula">A = B: (A₁ XNOR B₁)(A₀ XNOR B₀)<br>
+A &gt; B: A₁B̅₁ + (A₁ XNOR B₁)A₀B̅₀<br>
+A &lt; B: A̅₁B₁ + (A₁ XNOR B₁)A̅₀B₀</div>
+<h3>Interactive 2-bit / 4-bit comparator</h3><div class="controls"><label>Width <select id="cmpWidth"><option value="2">2-bit</option><option value="4" selected>4-bit</option></select></label><label>A <input type="number" id="cmpA" min="0" max="15" value="9"></label><label>B <input type="number" id="cmpB" min="0" max="15" value="6"></label><button id="cmpBtn">Compare</button></div><div class="result" id="cmpResult">1001 &gt; 0110 → A &gt; B</div>
+<div class="note"><b>Design point:</b> A 4-bit comparator uses the same comparison principle as a 2-bit comparator, extended to four corresponding bit positions. The MSB has priority.</div>
+</section>
+
+<section class="section" id="codes"><span class="tag">3.2.4</span><h2>Code Converters</h2>
+<p>A <b>code converter</b> is a combinational circuit that translates information from one binary code representation into another. A converter is designed by listing valid input codes, finding the corresponding output codes, and deriving a logic function for each output bit.</p>
+<div class="grid"><div class="card"><h4>BCD (8421)</h4><p>Each decimal digit is represented independently by a 4-bit binary pattern from 0000 to 1001.</p></div><div class="card"><h4>Excess-3</h4><p>For a decimal digit, add 3 to its value and represent the result in 4-bit binary.</p></div><div class="card"><h4>Gray code</h4><p>Adjacent values differ in exactly one bit. Useful where transitions should minimise bit changes.</p></div></div>
+<h3>Example: BCD to Excess-3</h3><p>To convert a decimal digit: interpret the BCD nibble, add 0011, and write the 4-bit result. Only valid BCD inputs 0000–1001 are used in this table.</p>
+<table><tr><th>Decimal digit</th><th>BCD</th><th>Excess-3</th><th>Calculation</th></tr>
+<tr><td>0</td><td>0000</td><td>0011</td><td>0 + 3 = 3</td></tr><tr><td>1</td><td>0001</td><td>0100</td><td>1 + 3 = 4</td></tr><tr><td>2</td><td>0010</td><td>0101</td><td>2 + 3 = 5</td></tr><tr><td>3</td><td>0011</td><td>0110</td><td>3 + 3 = 6</td></tr><tr><td>4</td><td>0100</td><td>0111</td><td>4 + 3 = 7</td></tr><tr><td>5</td><td>0101</td><td>1000</td><td>5 + 3 = 8</td></tr><tr><td>6</td><td>0110</td><td>1001</td><td>6 + 3 = 9</td></tr><tr><td>7</td><td>0111</td><td>1010</td><td>7 + 3 = 10</td></tr><tr><td>8</td><td>1000</td><td>1011</td><td>8 + 3 = 11</td></tr><tr><td>9</td><td>1001</td><td>1100</td><td>9 + 3 = 12</td></tr></table>
+<h3>Interactive BCD ↔ Excess-3 converter</h3><div class="controls"><label>Decimal digit (0–9) <input type="number" id="digit" min="0" max="9" value="5"></label><button id="codeBtn">Convert</button></div><div class="result" id="codeResult">BCD 0101 → Excess-3 1000</div>
+<h3>Binary ↔ Gray code</h3><p>For binary bits B₃B₂B₁B₀, the Gray code is formed by keeping the MSB and XORing each adjacent pair of binary bits:</p>
+<div class="formula">G₃ = B₃<br>G₂ = B₃ ⊕ B₂<br>G₁ = B₂ ⊕ B₁<br>G₀ = B₁ ⊕ B₀</div>
+<p>To convert Gray back to binary, keep the MSB, then cumulatively XOR the previous binary bit with the next Gray bit.</p>
+<div class="controls"><label>4-bit binary <input type="text" id="binGray" value="1011" maxlength="4" pattern="[01]{4}"></label><button id="grayBtn">Convert to Gray</button></div><div class="result" id="grayResult">Binary 1011 → Gray 1110</div>
+<div class="note"><b>Important:</b> BCD and Excess-3 encode decimal digits; Gray code is a reflected binary code. Do not treat a BCD nibble as an ordinary 4-bit number without first identifying the code.</div>
+</section>
+
+<section class="section" id="parity"><span class="tag">3.2.5</span><h2>Parity Generator and Checker</h2>
+<p>A <b>parity bit</b> is an extra bit added to a data word for simple error detection. A parity generator creates the bit; a parity checker tests the received data and parity bit. Parity can detect any odd number of bit changes, but it cannot detect every even number of bit changes and does not identify the error position.</p>
+<div class="grid"><div class="card"><h4>Even parity</h4><p>Choose the parity bit so the total number of 1s, including the parity bit, is even.</p></div><div class="card"><h4>Odd parity</h4><p>Choose the parity bit so the total number of 1s, including the parity bit, is odd.</p></div></div>
+<h3>Four-bit parity generator</h3><p>For data bits D₃,D₂,D₁,D₀, the even-parity bit is the XOR of all four data bits. XOR is 1 when an odd number of its inputs are 1.</p>
+<div class="formula">P(even) = D₃ ⊕ D₂ ⊕ D₁ ⊕ D₀<br>P(odd) = complement of P(even)</div>
+<svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="Four input XOR parity generator">
+<rect x="320" y="55" width="150" height="120" rx="9" class="gate"/><text x="395" y="105" text-anchor="middle">XOR network</text><text x="395" y="128" text-anchor="middle" class="label">4-input parity</text>
+<path class="wire" d="M70 65 H320 M70 95 H320 M70 135 H320 M70 165 H320 M470 115 H680"/>
+<text x="90" y="55">D₃</text><text x="90" y="85">D₂</text><text x="90" y="125">D₁</text><text x="90" y="155">D₀</text><text x="610" y="100">P(even)</text>
+</svg>
+<h3>Parity checker</h3><p>The receiver XORs all received data bits and the received parity bit. For even parity, a valid received word produces checker output 0; output 1 indicates a parity mismatch. The interpretation reverses for an odd-parity convention if the checker is designed to flag a non-odd total.</p>
+<div class="formula">Even-parity syndrome S = D₃ ⊕ D₂ ⊕ D₁ ⊕ D₀ ⊕ P<br>S = 0 → parity condition satisfied · S = 1 → parity error detected</div>
+<h3>Interactive parity generator and checker</h3><div class="controls"><label>4 data bits <input type="text" id="parityData" value="1011" maxlength="4"></label><label>Parity mode <select id="parityMode"><option value="even">Even</option><option value="odd">Odd</option></select></label><button id="parityGen">Generate</button></div><div class="result" id="parityGenResult">Data 1011 has three 1s. Even parity bit = 1. Transmitted word = 10111</div>
+<div class="controls"><label>Received 5-bit word <input type="text" id="received" value="10111" maxlength="5"></label><button id="parityCheck">Check received word</button></div><div class="result" id="parityCheckResult">Even parity check: valid parity</div>
+<div class="note"><b>Limitation:</b> A parity check is not a correction mechanism. It cannot tell which bit is wrong, and two flipped bits can leave the parity condition unchanged.</div>
+</section>
+
+<section class="section" id="practice"><span class="tag">REVISION & EXAM PRACTICE</span><h2>Check your understanding</h2>
+<p>Answer each question, then reveal the explanation. These are practice prompts aligned to section 3.2, not predictions of exact examination questions.</p>
+<details><summary>1. How many select lines are needed for an 8-to-1 MUX?</summary><p><b>Answer: 3.</b> Since 2³ = 8, three select bits can identify one of eight data inputs.</p></details>
+<details><summary>2. What is the main difference between a MUX and a DEMUX?</summary><p><b>Answer:</b> A MUX selects one of many data inputs and forwards it to one output. A DEMUX routes one data input to one selected output.</p></details>
+<details><summary>3. What does each full-adder stage pass to the next stage in a parallel adder?</summary><p><b>Answer:</b> Its carry-out. That carry becomes the carry-in of the next more-significant stage.</p></details>
+<details><summary>4. What are the three possible outputs of a magnitude comparator?</summary><p><b>Answer:</b> A&gt;B, A=B, and A&lt;B. Exactly one is asserted for a normal comparison.</p></details>
+<details><summary>5. Convert decimal 7 from BCD to Excess-3.</summary><p><b>Answer:</b> BCD(7) = 0111. Add 0011: 0111 + 0011 = 1010. Excess-3 = 1010.</p></details>
+<details><summary>6. What is the even-parity bit for data 1101?</summary><p><b>Answer: 1.</b> There are three 1s in 1101; adding a parity bit of 1 makes the total four 1s, which is even.</p></details>
+<h3>Practical design checklist</h3><div class="checklist">
+<label><input type="checkbox"> Draw and explain a 4-to-1 MUX and complete its selection table.</label>
+<label><input type="checkbox"> Draw and explain a 1-to-4 DEMUX and complete its output table.</label>
+<label><input type="checkbox"> Trace a 4-bit parallel adder, including every carry.</label>
+<label><input type="checkbox"> Compare two 2-bit values and two 4-bit values.</label>
+<label><input type="checkbox"> Complete a BCD-to-Excess-3 conversion table.</label>
+<label><input type="checkbox"> Convert binary to Gray and Gray to binary.</label>
+<label><input type="checkbox"> Generate and check even and odd parity.</label>
+</div>
+<h3>One-minute recap</h3><ul><li><b>MUX:</b> many-to-one selection.</li><li><b>DEMUX:</b> one-to-many routing.</li><li><b>Parallel adder:</b> multiple full adders process corresponding bits, with carry passed between stages.</li><li><b>Magnitude comparator:</b> produces greater-than, equal-to, or less-than result.</li><li><b>Code converter:</b> maps one code representation to another.</li><li><b>Parity:</b> adds/checks an extra bit to detect some transmission errors.</li></ul>
+</section>
+<section class="section"><span class="tag">SOURCE NOTE</span><h2>Alignment and accuracy notes</h2><p><b>Official scope:</b> The supplied syllabus image lists section 3.2 as: 3.2.1 Multiplexers and Demultiplexers; 3.2.2 Parallel Binary adder; 3.2.3 Magnitude comparator (2bit and 4 bit); 3.2.4 Code Converters; 3.2.5 Parity Generator and checker.</p><p><b>Related official Unit 3 expectations:</b> The accompanying BCA 103 study guide records MUX/DEMUX explanation and construction, Boolean-function implementation using a MUX, parallel binary adder and 2-bit/4-bit comparator design, and code-conversion/parity circuit design as Unit 3 learning/practice areas.</p><p><b>Technical convention:</b> The interactive circuits use positive logic, active-high data/select signals, unsigned binary comparisons, and conventional even/odd parity. A 4-bit ripple-carry adder is shown as cascaded full-adder stages. Circuit diagrams are conceptual block/connection diagrams; gate-level minimised implementations depend on the specific function or IC family specified in a question.</p></section>
+</main>
+<footer>BCA Tutor · BCA 103 Digital Logic · Section 3.2 · Study, practise, and verify circuit designs with your instructor or a digital-logic simulator.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function bindMux(){const s1=+$('muxs1').value,s0=+$('muxs0').value,vals=[...$('muxdata').querySelectorAll('select')].map(x=>+x.value),i=s1*2+s0;$('muxresult').textContent=`Selected input: D${i} · Output Y = ${vals[i]}`;}
+['muxs1','muxs0'].forEach(id=>$(id).addEventListener('change',bindMux));$('muxdata').addEventListener('change',bindMux);bindMux();
+function bindDemux(){let d=+$('demuxd').value,s=+$('demuxs1').value*2 + +$('demuxs0').value,a=[0,0,0,0];a[s]=d;$('demuxresult').textContent=`Outputs Y₀…Y₃ = ${a.join(', ')}`;}
+['demuxd','demuxs1','demuxs0'].forEach(id=>$(id).addEventListener('change',bindDemux));bindDemux();
+$('addBtn').onclick=()=>{let a=+$('addA').value,b=+$('addB').value;if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||a>15||b<0||b>15){$('addResult').textContent='Enter values from 0 to 15.';return}let n=a+b;$('addResult').textContent=`${a.toString(2).padStart(4,'0')} + ${b.toString(2).padStart(4,'0')} = ${n.toString(2).padStart(5,'0')} (decimal ${n})`;};
+$('cmpBtn').onclick=()=>{let w=+$('cmpWidth').value,a=+$('cmpA').value,b=+$('cmpB').value,max=2**w-1;if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0||a>max||b>max){$('cmpResult').textContent=`For ${w}-bit comparison, enter 0–${max}.`;return}let A=a.toString(2).padStart(w,'0'),B=b.toString(2).padStart(w,'0'),r=a>b?'A > B':a<b?'A < B':'A = B';$('cmpResult').textContent=`${A} ${a>b?'>':a<b?'<':'='} ${B} → ${r}`;};
+$('cmpWidth').onchange=()=>{let m=2**+$('cmpWidth').value-1;$('cmpA').max=m;$('cmpB').max=m;if(+$('cmpA').value>m)$('cmpA').value=m;if(+$('cmpB').value>m)$('cmpB').value=m;};
+$('codeBtn').onclick=()=>{let n=+$('digit').value;if(!Number.isInteger(n)||n<0||n>9){$('codeResult').textContent='Enter a decimal digit from 0 to 9.';return}let b=n.toString(2).padStart(4,'0'),e=(n+3).toString(2).padStart(4,'0');$('codeResult').textContent=`BCD ${b} → Excess-3 ${e}`;};
+$('grayBtn').onclick=()=>{let b=$('binGray').value.trim();if(!/^[01]{4}$/.test(b)){$('grayResult').textContent='Enter exactly four binary bits.';return}let g=b[0];for(let i=1;i<4;i++)g+=String(Number(b[i-1])^Number(b[i]));$('grayResult').textContent=`Binary ${b} → Gray ${g}`;};
+$('parityGen').onclick=()=>{let d=$('parityData').value.trim(),mode=$('parityMode').value;if(!/^[01]{4}$/.test(d)){$('parityGenResult').textContent='Enter exactly four data bits.';return}let ones=[...d].filter(x=>x==='1').length,p=mode==='even'?ones%2:1-ones%2;$('parityGenResult').textContent=`Data ${d} has ${ones} one(s). ${mode[0].toUpperCase()+mode.slice(1)} parity bit = ${p}. Transmitted word = ${d}${p}`;};
+$('parityCheck').onclick=()=>{let r=$('received').value.trim(),mode=$('parityMode').value;if(!/^[01]{5}$/.test(r)){$('parityCheckResult').textContent='Enter exactly five received bits (4 data + 1 parity).';return}let ones=[...r].filter(x=>x==='1').length,valid=mode==='even'?ones%2===0:ones%2===1;$('parityCheckResult').textContent=`${mode[0].toUpperCase()+mode.slice(1)} parity check: ${valid?'valid parity — no parity error detected':'parity mismatch — error detected'}.`};
+</script>
+</body></html>
